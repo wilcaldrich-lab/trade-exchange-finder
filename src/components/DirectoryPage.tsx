@@ -77,6 +77,11 @@ export async function DirectoryPage({
       <p className="kicker">Trade floor</p>
       <h1 className="mt-1 font-display text-[1.7rem] leading-tight tracking-tight sm:text-5xl">{heading}</h1>
       <p className="mt-1.5 max-w-2xl text-sm text-muted sm:text-base">{lede}</p>
+      {newsletterSource ? (
+        <div className="mt-4">
+          <NewsletterCta source={newsletterSource} />
+        </div>
+      ) : null}
       {feature ? (
         <aside className="market-card market-card-featured mt-4 px-4 py-3 text-sm">
           <p className="kicker kicker-alert">Featured</p>
@@ -97,11 +102,6 @@ export async function DirectoryPage({
           featuredSlug={featuredSlug}
         />
       </div>
-      {newsletterSource ? (
-        <div className="mt-8">
-          <NewsletterCta source={newsletterSource} />
-        </div>
-      ) : null}
       {showBrowse ? (
         <section className="mt-8 border-t border-line pt-5">
           <h2 className="font-display text-2xl leading-tight">Browse by state</h2>
