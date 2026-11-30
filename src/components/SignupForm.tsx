@@ -2,8 +2,15 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { trackNewsletterSignup } from "@/lib/analytics";
 
-export function SignupForm({ source }: { source: string }) {
+export function SignupForm({
+  source,
+  buttonLabel = "Sign up",
+}: {
+  source: string;
+  buttonLabel?: string;
+}) {
   const [email, setEmail] = useState("");
   const [fax, setFax] = useState("");
   const [pending, setPending] = useState(false);
@@ -34,11 +41,13 @@ export function SignupForm({ source }: { source: string }) {
       if (data.confirmed) {
         setMessage("You're already on the list.");
         setEmail("");
+        trackNewsletterSignup(source);
       } else if (data.mailed === false) {
         setError(data.warning || "Saved, but the confirmation email could not be sent.");
       } else {
-        setMessage("Check your email to confirm.");
+        setMessage("Check your inbox to confirm");
         setEmail("");
+        trackNewsletterSignup(source);
       }
     } catch {
       setError("Could not save that email.");
@@ -78,9 +87,9 @@ export function SignupForm({ source }: { source: string }) {
         <button
           type="submit"
           disabled={pending}
-          className="h-12 w-full bg-pine px-4 text-sm text-paper disabled:opacity-60 sm:w-auto"
+          className="h-12 w-full whitespace-nowrap bg-pine px-4 text-sm text-paper disabled:opacity-60 sm:w-auto"
         >
-          {pending ? "Saving…" : "Sign up"}
+          {pending ? "Saving…" : buttonLabel}
         </button>
       </div>
       <p className="text-xs text-muted">
