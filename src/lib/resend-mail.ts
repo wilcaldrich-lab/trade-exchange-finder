@@ -40,7 +40,7 @@ export async function sendConfirmEmail(email: string, link: string): Promise<{ o
     to: email,
     subject: "Confirm your Trade Exchange Finder email",
     text: [
-      "Confirm your email to hear when the directory changes.",
+      "Confirm your email to get the weekly barter note: every Tuesday, five barter exchanges worth a look, plus any fee changes we spot.",
       "",
       "Open this link and press Confirm email:",
       link,

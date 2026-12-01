@@ -7,9 +7,9 @@ export function Footer() {
       <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 sm:grid-cols-[1.2fr_0.8fr]">
         <div className="terminal px-4 py-4">
           <p className="kicker">Join the network</p>
-          <p className="mt-1 font-display text-2xl leading-tight">A note when the directory changes</p>
+          <p className="mt-1 font-display text-2xl leading-tight">The weekly barter note</p>
           <p className="mt-1 max-w-md text-sm text-muted">
-            Occasional mail about a new listing or a correction. No rented lists.
+            Every Tuesday: five barter exchanges worth a look, plus any fee changes. No rented lists.
           </p>
           <div className="mt-3 max-w-md">
             <SignupForm source="footer" />
