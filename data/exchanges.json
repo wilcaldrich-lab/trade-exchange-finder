@@ -1,8 +1,8 @@
 {
-  "generated_on": "2026-11-10",
+  "generated_on": "2026-12-01",
   "timezone": "America/New_York",
   "count": 71,
-  "notes": "Every value is taken from a public IRTA or NATE directory listing and/or the exchange's own website, checked with curl on 2026-11-10 (America/New_York). Fields are null when a figure was not published. cash_fee_percent is set only when the site states a single percentage; plan ranges and qualitative fee language are in fees_notes. Software vendors (Trade Studio, VirtualBarter), parked domains, and non-exchange IRTA listings were omitted. Several additional directory members had websites that failed TLS or returned only a captcha/challenge and are not included. Fifteen exchanges from the 2026-11-23 candidate file were appended on 2026-11-24. Their last_checked date is 2026-11-23. Nine more exchanges from the 2026-11-24 round-2 candidate file were appended the same day. Their last_checked date is 2026-11-24. classification and evidence were not copied. Seven more exchanges were checked live on 2026-11-25 and appended the same day. Their last_checked date is 2026-11-25.",
+  "notes": "Every value is taken from a public IRTA or NATE directory listing and/or the exchange's own website, checked with curl on 2026-11-10 (America/New_York). Fields are null when a figure was not published. cash_fee_percent is set only when the site states a single percentage; plan ranges and qualitative fee language are in fees_notes. Software vendors (Trade Studio, VirtualBarter), parked domains, and non-exchange IRTA listings were omitted. Several additional directory members had websites that failed TLS or returned only a captcha/challenge and are not included. Fifteen exchanges from the 2026-11-23 candidate file were appended on 2026-11-24. Their last_checked date is 2026-11-23. Nine more exchanges from the 2026-11-24 round-2 candidate file were appended the same day. Their last_checked date is 2026-11-24. classification and evidence were not copied. Seven more exchanges were checked live on 2026-11-25 and appended the same day. Their last_checked date is 2026-11-25. On 2026-12-01, last_checked and website_http_status were refreshed for all 71 listings after a live site check; two contact emails were lowercased and four international phone numbers were given a leading +.",
   "primary_directory_sources": [
     "https://irta.com/member-directory/",
     "https://nate.tradestudio.com/member_directory.aspx"
@@ -37,7 +37,7 @@
         "https://alamobarter.com/About.aspx"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Americas Barter Exchange",
@@ -67,7 +67,7 @@
         "https://americasbarterexchange.com/how-it-works/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Arizona Trade Exchange",
@@ -77,7 +77,7 @@
       "state_region": "AZ",
       "country": "US",
       "phone": "(480) 633-9363",
-      "email": "Duane@arizonatradeexchange.com",
+      "email": "duane@arizonatradeexchange.com",
       "networks": [
         "NATE"
       ],
@@ -97,7 +97,7 @@
         "https://arizonatradeexchange.com/FAQ.aspx"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Atlantic Barter",
@@ -127,7 +127,7 @@
         "https://atlanticbarter.com/FAQ.aspx"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Barter Business Unlimited",
@@ -159,7 +159,7 @@
         "https://bbubarter.com/bbu-affiliates/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Barter Business Exchange",
@@ -190,7 +190,7 @@
         "https://ncbarter.com/Why-Choose-BBE/BBE-Membership-Affiliates"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Barter Network Ltd.",
@@ -220,7 +220,7 @@
         "https://barternetwork.ca/about-us/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Barter Connect",
@@ -249,7 +249,7 @@
         "https://www.barterconnect.com/about.html"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Bartercard UK",
@@ -279,7 +279,7 @@
         "https://bartercard.co.uk/pricing/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "BarterSaves",
@@ -308,7 +308,7 @@
         "https://bartersaves.com/About.aspx"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "BBX Global",
@@ -338,7 +338,7 @@
         "https://www.bbxworld.com/GL/en/Contact"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-21"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "BBX UK",
@@ -367,7 +367,7 @@
         "https://bbxuk.com/terms-of-use/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-24"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "BexB (In-Lire S.p.A.)",
@@ -376,7 +376,7 @@
       "city": "Brescia",
       "state_region": "Lombardy",
       "country": "IT",
-      "phone": "39-030-2059770",
+      "phone": "+39 030 2059770",
       "email": "info@bexb.it",
       "networks": [
         "IRTA"
@@ -395,7 +395,7 @@
         "https://bexb.it/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-24"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "BizX",
@@ -428,7 +428,7 @@
         "https://www.bizx.com/about"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Business Owners Trade Alliance",
@@ -457,7 +457,7 @@
         "https://botatrade.com/faq/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Clube de Permuta",
@@ -466,7 +466,7 @@
       "city": "Belo Horizonte",
       "state_region": "Minas Gerais",
       "country": "BR",
-      "phone": "55-31-2552-4442",
+      "phone": "+55 31 2552-4442",
       "email": null,
       "networks": [
         "IRTA"
@@ -485,7 +485,7 @@
         "https://sitenovo.clubedepermuta.com.br/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Colorado Currency",
@@ -516,7 +516,7 @@
         "https://coloradocurrency.com/faq"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Crescent City Trade Exchange",
@@ -546,7 +546,7 @@
         "https://crescentcitytrade.net/contact/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-24"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Green Apple Barter",
@@ -576,7 +576,7 @@
         "https://greenapplebarter.com/FAQ.aspx"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "IMS Barter",
@@ -606,7 +606,7 @@
         "https://www.imsbarter.com/about-ims-barter/affiliations"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Local Trade Partners",
@@ -638,7 +638,7 @@
         "https://www.localtradepartners.com/faqs"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Loycal",
@@ -667,7 +667,7 @@
         "https://loycal.com/about-2/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Nantucket Trade Bank",
@@ -695,7 +695,7 @@
         "https://nantuckettradebank.com/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "BancMarc (The Barter Authority)",
@@ -723,7 +723,7 @@
         "https://bancmarc.com/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-21"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "The Barter Company",
@@ -757,7 +757,7 @@
         "https://barterco.com/FAQ.aspx"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Tradaq Brasil",
@@ -785,7 +785,7 @@
         "https://tradaq.com.br/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Trade Network",
@@ -817,7 +817,7 @@
         "https://www.tradenetwork.org/faq"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Tradebank",
@@ -846,7 +846,7 @@
         "https://www.tradebank.com/about-us"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "TradeFirst",
@@ -878,7 +878,7 @@
         "https://tradefirst.com/faqs/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Tradesource",
@@ -910,7 +910,7 @@
         "https://tradesource.net/about.html"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "TradeWorks NY",
@@ -940,7 +940,7 @@
         "https://www.tradeworksny.com/faqs/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Western Trade Alliance",
@@ -969,7 +969,7 @@
         "https://www.westerntradealliance.com/faq.html"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "IBE Barter Exchange",
@@ -999,7 +999,7 @@
         "https://ibebarter.com/FAQ.aspx"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "National Commerce Exchange",
@@ -1028,7 +1028,7 @@
         "https://ncetrade.com/FAQ.aspx"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "New England Trade",
@@ -1056,7 +1056,7 @@
         "https://newenglandtrade.com/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Southern Barter Exchange",
@@ -1084,7 +1084,7 @@
         "https://www.southernbarter.com/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "TradeAmericanCard",
@@ -1114,7 +1114,7 @@
         "https://www.tradeamericancard.com/asp/Site/About/History/index.asp"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Saturn Barter Company",
@@ -1143,7 +1143,7 @@
         "https://saturnbarter.com/Join.aspx"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Exchange Enterprises",
@@ -1153,7 +1153,7 @@
       "state_region": "CT",
       "country": "US",
       "phone": "(203) 386-9466",
-      "email": "Sharon@ExchangeEnterprises.com",
+      "email": "sharon@exchangeenterprises.com",
       "networks": [
         "NATE"
       ],
@@ -1173,7 +1173,7 @@
         "https://exchangeenterprises.com/faq/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Sardex",
@@ -1182,7 +1182,7 @@
       "city": "Serramanna",
       "state_region": "Sardinia",
       "country": "IT",
-      "phone": "39 348-9839-698",
+      "phone": "+39 348 983 9698",
       "email": "giuseppe.littera@sardex.net",
       "networks": [
         "IRTA"
@@ -1201,7 +1201,7 @@
         "https://www.sardexpay.net/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-10"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "ITEX",
@@ -1232,7 +1232,7 @@
         "https://www.otcmarkets.com/file/company/financial-report/500326/content"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Bartercard Australia",
@@ -1260,7 +1260,7 @@
         "https://bartercard.co.nz/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Bartercard New Zealand",
@@ -1287,7 +1287,7 @@
         "https://bartercard.com.au/business/35-years-of-creating-opportunities-for-businesses/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "WIR Bank (CHW-System)",
@@ -1315,7 +1315,7 @@
         "https://www.wir.ch/fr/chw-netzwerk/chw-kmu-paket/uebersicht/paquet-chw-pour-pme/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "RES",
@@ -1340,7 +1340,7 @@
         "https://res.be/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "BXI (Barter Exchange of India)",
@@ -1371,7 +1371,7 @@
         "https://www.businessworld.in/article/bxi-reviving-barter-for-the-digital-age-568116"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Metro Trading Association",
@@ -1402,7 +1402,7 @@
         "https://business.rrc-mi.com/membertomember/info/metro-trading-association-chamber-member-special-400-mta-membership-fee-waived-for-life-09-13-2026"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "iTrade Colorado",
@@ -1430,7 +1430,7 @@
         "https://irta.com/member-directory/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "TBT Barter",
@@ -1458,7 +1458,7 @@
         "https://irta.com/member-directory/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Barter Network Inc.",
@@ -1487,7 +1487,7 @@
         "https://irta.com/member-directory/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Badger Barter",
@@ -1516,7 +1516,7 @@
         "https://irta.com/member-directory/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Via Permuta",
@@ -1525,7 +1525,7 @@
       "city": "Belo Horizonte",
       "state_region": "Minas Gerais",
       "country": "BR",
-      "phone": "31-99547-7849",
+      "phone": "+55 31 99547-7849",
       "email": "contato@viapermuta.com.br",
       "networks": [],
       "description": "Via Permuta is a Brazilian multilateral business-barter (permuta) franchise network, distinct from already-listed Clube de Permuta. Member companies receive an internal credit unit called VP$ (published as VP$ 1.00 = R$ 1.00) and can buy from and sell to other associates without a direct two-way swap. The national brand site is viapermuta.com.br; a Campinas-area unit site, permutarmc.com.br, publishes current network-scale figures and unit-level contacts. This is proposed as one network listing.",
@@ -1543,7 +1543,7 @@
         "https://permutarmc.com.br/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Exmerce",
@@ -1573,7 +1573,7 @@
         "https://exmerce.com/exmerce-barter-inc-named-exclusive-national-partner-in-the-barter-exchange-category-by-yyc-business-network/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Barter de México",
@@ -1598,7 +1598,7 @@
         "https://barterdemexico.com/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "London Barter Network",
@@ -1624,7 +1624,7 @@
         "https://londonbarternetwork.com/about"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-23"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "BarterPay",
@@ -1655,7 +1655,7 @@
         "https://barterpay.ca/brandon-promo/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-24"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Art of Barter",
@@ -1683,7 +1683,7 @@
         "https://www.artofbarter.com/Contact.aspx"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-24"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "iTrade Pay",
@@ -1712,7 +1712,7 @@
         "https://itradepay.com/value-card-alliance-is-now-itrade-pay/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-24"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Oklahoma Barter Exchange",
@@ -1740,7 +1740,7 @@
         "https://allevents.in/tulsa/oklahoma-barter-exchange-holiday-barter-fair/200029300149120"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-24"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Circuito Linx",
@@ -1767,7 +1767,7 @@
         "https://circuitolinx.net/richiedi-informazioni/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-24"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Circuito Venetex",
@@ -1793,7 +1793,7 @@
         "https://circuitovenetex.net/evento-societa-benefit-circuiti-credito-villa-bornello-economia-territorio-05-05-2026/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-24"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Abrex",
@@ -1820,7 +1820,7 @@
         "https://www.abrex.net/news/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-24"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "United Economy",
@@ -1848,7 +1848,7 @@
         "https://www.unitedeconomy.nl/wat-we-doen/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-24"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Barter Japan",
@@ -1879,7 +1879,7 @@
         "https://www.barter-japan.com/activities/2026/10/89712/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-24"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Garanti Barter",
@@ -1909,7 +1909,7 @@
         "https://www.garantibarter.com.tr/ofislerimiz.html"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-25"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "OneUpTrade",
@@ -1939,7 +1939,7 @@
         "https://oneuptrade.com/faqs/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-25"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Barter System Polska",
@@ -1970,7 +1970,7 @@
         "https://platforma.bartersystem24.pl/regulamin-serwisu"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-25"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Clube de Permuta Portugal",
@@ -2000,7 +2000,7 @@
         "https://grandeconsumo.com/clube-de-permuta-chega-a-portugal-e-apresenta-novo-modelo-de-negocio-as-empresas-portuguesas/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-25"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Svensk Barter",
@@ -2026,7 +2026,7 @@
         "https://www.svenskbarter.se/medlemskap/"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-25"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Barter Klub",
@@ -2054,7 +2054,7 @@
         "https://barterklub.pl/aktualnosci"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-25"
+      "last_checked": "2026-12-01"
     },
     {
       "name": "Barter Bureau",
@@ -2082,7 +2082,7 @@
         "https://www.barterbureau.net/contact-us/en"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-11-25"
+      "last_checked": "2026-12-01"
     }
   ]
 }
