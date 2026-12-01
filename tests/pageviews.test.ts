@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { config, shouldCountView } from "../src/proxy";
+import { config, isHumanPageRequest, shouldCountView } from "../src/proxy";
+import { isSamePageRefresh } from "../src/lib/bots";
 import { recordPageview } from "../src/lib/pageviews";
 
 function walk(dir: string): string[] {
@@ -68,4 +69,37 @@ test("recordPageview does not insert outside production", async () => {
     if (previousDb === undefined) delete process.env.DATABASE_URL;
     else process.env.DATABASE_URL = previousDb;
   }
+});
+
+test("scripted sweeps without Accept-Language are not counted", () => {
+  const visit = { pathname: "/state/texas", dest: "document", isRsc: false, prefetch: false, userAgent: "Mozilla/5.0 Chrome/131" };
+  assert.equal(shouldCountView({ ...visit, acceptLanguage: "en-US,en;q=0.9" }), true);
+  assert.equal(shouldCountView({ ...visit, acceptLanguage: null }), false);
+  assert.equal(shouldCountView({ ...visit, acceptLanguage: "en", userAgent: "" }), false);
+  for (const userAgent of ["Lighthouse", "UptimeRobot/2.0", "Mozilla/5.0 (compatible; link-checker)", "facebookexternalhit/1.1", "node-fetch", "Playwright"]) {
+    assert.equal(shouldCountView({ ...visit, acceptLanguage: "en", userAgent }), false, userAgent);
+  }
+});
+
+test("typing in search on the same page is not a new pageview, but is still human for search logging", () => {
+  const typed = {
+    pathname: "/",
+    dest: "empty",
+    isRsc: true,
+    prefetch: false,
+    userAgent: "Mozilla/5.0 Chrome/131",
+    acceptLanguage: "en-US",
+    referer: "https://barterexchanges.org/?q=tex",
+  };
+  assert.equal(shouldCountView(typed), false);
+  assert.equal(isHumanPageRequest(typed), true);
+  assert.equal(shouldCountView({ ...typed, referer: "https://barterexchanges.org/state/texas" }), true);
+  assert.equal(shouldCountView({ ...typed, referer: null }), true);
+  assert.equal(isSamePageRefresh("/", true, "not a url"), false);
+});
+
+test("sponsor /go clicks skip bots", () => {
+  const source = readFileSync("src/app/go/[sponsor]/route.ts", "utf8");
+  assert.equal((source.match(/if \(humanClick\(request\)\) await logSponsorClick/g) || []).length, 2);
+  assert.doesNotMatch(source.replace(/if \(humanClick\(request\)\) await logSponsorClick/g, ""), /logSponsorClick\(slug/);
 });

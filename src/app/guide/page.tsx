@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CountView } from "@/components/CountView";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl } from "@/lib/site";
+import { shareMetadata } from "@/lib/og";
 
 const title = "How business barter works";
 const description =
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/guide" },
-  openGraph: { title, description, url: "/guide" },
+  ...shareMetadata({ title, description, url: "/guide" }),
 };
 
 export default function GuidePage() {

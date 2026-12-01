@@ -74,7 +74,7 @@ async function confirm(request: Request, token: string) {
     const synced = await addToAudience(email);
     if (synced.ok) {
       await query("UPDATE signups SET synced_at = now() WHERE email = $1", [email]);
-      return page("You're confirmed", "We'll send a short note when the directory changes. Unsubscribe anytime.", 200);
+      return page("You're confirmed", "You'll get the weekly barter note every Tuesday. Unsubscribe anytime.", 200);
     }
     await logError(new Error(synced.error || "Resend signup failed"), "/api/confirm");
     return page(

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CountView } from "@/components/CountView";
+import { shareMetadata } from "@/lib/og";
 
 const title = "Privacy policy";
 const description =
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/privacy" },
-  openGraph: { title, description, url: "/privacy" },
+  ...shareMetadata({ title, description, url: "/privacy" }),
 };
 
 export default function PrivacyPage() {

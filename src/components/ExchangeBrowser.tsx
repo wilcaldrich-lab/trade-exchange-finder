@@ -8,6 +8,8 @@ import { NETWORK_OPTIONS } from "@/lib/exchange";
 import type { PlaceLink } from "@/lib/directory";
 import { filterExchanges, toQuery, type Filters } from "@/lib/search";
 
+const SEARCH_URL_DELAY_MS = 600;
+
 export function ExchangeBrowser({
   exchanges,
   initial,
@@ -38,11 +40,24 @@ export function ExchangeBrowser({
     setFilters(initial);
   }, [initial, initialKey]);
 
-  function commit(next: Filters) {
+  // Results filter in the browser. The URL update is a server round trip, so typing waits for a pause.
+  const urlTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (urlTimer.current) clearTimeout(urlTimer.current);
+  }, []);
+
+  function writeUrl(query: string) {
+    if (window.location.search !== query) router.replace(`${pathname}${query}`, { scroll: false });
+  }
+
+  function commit(next: Filters, delayMs = 0) {
     const query = toQuery(next);
     written.current = query;
     setFilters(next);
-    if (window.location.search !== query) router.replace(`${pathname}${query}`, { scroll: false });
+    if (urlTimer.current) clearTimeout(urlTimer.current);
+    urlTimer.current = null;
+    if (delayMs > 0) urlTimer.current = setTimeout(() => writeUrl(query), delayMs);
+    else writeUrl(query);
   }
 
   const results = useMemo(() => {
@@ -53,6 +68,7 @@ export function ExchangeBrowser({
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    commit(filters);
   }
 
   return (
@@ -66,7 +82,7 @@ export function ExchangeBrowser({
             id="q"
             name="q"
             value={filters.q}
-            onChange={(event) => commit({ ...filters, q: event.target.value })}
+            onChange={(event) => commit({ ...filters, q: event.target.value }, SEARCH_URL_DELAY_MS)}
             placeholder="Search name, city, state, or description"
             className="h-11 min-w-0 flex-1 border border-line bg-card px-3 text-base"
           />

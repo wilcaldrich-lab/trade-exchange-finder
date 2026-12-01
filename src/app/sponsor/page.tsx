@@ -3,6 +3,7 @@ import { CountView } from "@/components/CountView";
 import { SponsorForm } from "@/components/SponsorForm";
 import { getLiveStats } from "@/lib/stats";
 import { FEATURED_LISTING_CHECKOUT_URL, NEWSLETTER_SPONSOR_CHECKOUT_URL } from "@/lib/stripe-links";
+import { shareMetadata } from "@/lib/og";
 
 const title = "Sponsor the directory";
 const description = "Featured state listing at $49 a month, or a newsletter slot at $25 a week. Pay on Stripe, or write with a question first.";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/sponsor" },
-  openGraph: { title, description, url: "/sponsor" },
+  ...shareMetadata({ title, description, url: "/sponsor" }),
 };
 
 function Stat({ label, value }: { label: string; value: number }) {

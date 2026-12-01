@@ -6,6 +6,7 @@ import { getExchanges } from "@/lib/catalog";
 import { resolveStateSlug, stateGroups } from "@/lib/directory";
 import { countryName } from "@/lib/places";
 import { getStateSponsor } from "@/lib/sponsors";
+import { shareMetadata } from "@/lib/og";
 
 type Params = { params: Promise<{ state: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path },
+    ...shareMetadata({ title, description, url: path }),
   };
 }
 
