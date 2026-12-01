@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { isLikelyBot, isSamePageRefresh } from "@/lib/bots";
 
 const REDIRECT_HOSTS = new Set([
   "www.barterexchanges.org",
@@ -7,22 +8,33 @@ const REDIRECT_HOSTS = new Set([
   "www.tradeexchangefinder.com",
 ]);
 
-const BOT_UA = /bot|crawl|spider|curl|wget|python|headless|preview/i;
-
 const STATIC_EXT = /\.(?:png|svg|jpg|jpeg|gif|webp|avif|ico|js|css|map|json|txt|xml|webmanifest|woff|woff2)$/i;
 
-export function shouldCountView(input: {
+type ViewInput = {
   pathname: string;
   dest: string | null;
   isRsc: boolean;
   prefetch: boolean;
   userAgent: string;
-}): boolean {
+  /** Defaults to "en" so older callers keep their meaning. */
+  acceptLanguage?: string | null;
+  referer?: string | null;
+};
+
+/** A human page load or client navigation worth reading (counting or search logging). */
+export function isHumanPageRequest(input: ViewInput): boolean {
   if (input.pathname.startsWith("/api") || input.pathname.startsWith("/go")) return false;
   if (STATIC_EXT.test(input.pathname)) return false;
   if (input.prefetch) return false;
-  if (BOT_UA.test(input.userAgent)) return false;
+  const acceptLanguage = input.acceptLanguage === undefined ? "en" : input.acceptLanguage;
+  if (isLikelyBot({ userAgent: input.userAgent, acceptLanguage })) return false;
   return input.dest === "document" || input.isRsc;
+}
+
+export function shouldCountView(input: ViewInput): boolean {
+  if (!isHumanPageRequest(input)) return false;
+  // Typing in search or changing a filter re-renders the same path. That is not a new pageview.
+  return !isSamePageRefresh(input.pathname, input.isRsc, input.referer ?? null);
 }
 
 export function proxy(request: NextRequest) {
@@ -42,14 +54,18 @@ export function proxy(request: NextRequest) {
     purpose.includes("prefetch");
   const dest = request.headers.get("sec-fetch-dest");
   const isRsc = request.headers.get("rsc") === "1";
-  const count = shouldCountView({
+  const input = {
     pathname: path,
     dest,
     isRsc,
     prefetch: isPrefetch,
     userAgent: request.headers.get("user-agent") || "",
-  });
-  requestHeaders.set("x-count-view", count ? "1" : "0");
+    acceptLanguage: request.headers.get("accept-language"),
+    referer: request.headers.get("referer"),
+  };
+  requestHeaders.set("x-count-view", shouldCountView(input) ? "1" : "0");
+  // Zero-result search logging still sees same-page search refreshes from humans.
+  requestHeaders.set("x-human", isHumanPageRequest(input) ? "1" : "0");
   return NextResponse.next({ request: { headers: requestHeaders } });
 }
 

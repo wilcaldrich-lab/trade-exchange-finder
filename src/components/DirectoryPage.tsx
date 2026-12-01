@@ -49,7 +49,7 @@ export async function DirectoryPage({
   };
   const results = filterExchanges(scoped, filters);
   if (
-    headerList.get("x-count-view") === "1" &&
+    headerList.get("x-human") === "1" &&
     filtersActive(filters) &&
     results.length === 0 &&
     rateLimit(`search:${clientIpFromHeaders(headerList)}`, 20, 60_000)
