@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { databaseUrl, logError, query } from "@/lib/db";
 import { emailBlockReason, normalizeEmail } from "@/lib/email-guard";
-import { isReadError, readJson } from "@/lib/http";
+import { isJsonRequest, isReadError, JSON_REQUIRED_ERROR, readJson } from "@/lib/http";
 import { clientIp, honeypotFilled, rateLimit } from "@/lib/rate-limit";
 import { sendOwnerEmail } from "@/lib/resend-mail";
 
@@ -15,6 +15,7 @@ function text(value: unknown, max: number): string | null {
 
 export async function POST(request: Request) {
   try {
+    if (!isJsonRequest(request)) return NextResponse.json({ error: JSON_REQUIRED_ERROR }, { status: 415 });
     const body = await readJson(request);
     if (isReadError(body)) return NextResponse.json({ error: body.error }, { status: 400 });
     if (!rateLimit(`sponsor:${clientIp(request)}`, 5, 60_000)) {
