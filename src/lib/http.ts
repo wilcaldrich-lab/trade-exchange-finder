@@ -19,3 +19,16 @@ export async function readJson(request: Request): Promise<Record<string, unknown
 export function isReadError(value: Record<string, unknown> | { error: string }): value is { error: string } {
   return Object.keys(value).length === 1 && "error" in value && typeof value.error === "string";
 }
+
+/**
+ * Public form endpoints only accept JSON. A cross-site HTML form can only send
+ * urlencoded, multipart, or text/plain bodies, and a cross-site fetch with a JSON
+ * content type needs a CORS preflight this app never grants. So requiring JSON
+ * blocks other sites from making visitors' browsers post to these endpoints.
+ */
+export function isJsonRequest(request: Request): boolean {
+  const type = (request.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  return type === "application/json";
+}
+
+export const JSON_REQUIRED_ERROR = "Send the form as JSON.";
