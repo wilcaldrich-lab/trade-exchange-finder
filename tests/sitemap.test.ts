@@ -94,12 +94,19 @@ test("sitemap lists every exchange, state, and country from the catalog", async 
       `${origin}/privacy`,
     ]);
     for (const exchange of exchanges) expected.add(`${origin}/exchange/${exchange.slug}`);
-    for (const slug of stateGroups(exchanges).keys()) expected.add(`${origin}/state/${slug}`);
+    for (const [slug, group] of stateGroups(exchanges).entries()) {
+      if (group.country === "US") expected.add(`${origin}/state/${slug}`);
+    }
     for (const slug of countryGroups(exchanges).keys()) expected.add(`${origin}/country/${slug}`);
 
     assert.equal(urls.length, expected.size);
     assert.deepEqual(new Set(urls), expected);
     for (const path of [...addedAfterPr8, ...addedRound2, ...addedRound3]) {
+      // Regions outside the U.S. have no /state/ page; they redirect to their country.
+      if (path.startsWith("/state/") && !["illinois", "oklahoma", "arizona"].some((state) => path === `/state/${state}`)) {
+        assert.equal(urls.includes(`${origin}${path}`), false, path);
+        continue;
+      }
       assert.equal(urls.includes(`${origin}${path}`), true, path);
     }
   } finally {
