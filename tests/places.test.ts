@@ -25,7 +25,7 @@ test("/state/texas resolves and /state/tx redirects", () => {
 
   assert.equal(resolveStateSlug("ontario", groups).group?.label, "Ontario");
   assert.equal(resolveStateSlug("on", groups).redirectTo, "/state/ontario");
-  assert.equal(resolveStateSlug("sao-paulo", groups).group?.label, "Sao Paulo");
+  assert.equal(resolveStateSlug("sao-paulo", groups).group?.label, "São Paulo");
   assert.equal(resolveStateSlug("sp", groups).redirectTo, "/state/sao-paulo");
   assert.equal(resolveStateSlug("minas-gerais", groups).group?.label, "Minas Gerais");
   assert.equal(resolveStateSlug("nope", groups).group, null);
@@ -42,7 +42,7 @@ test("state slugs use the full region name", () => {
   assert.equal(stateSlug("Bangkok", "TH"), "bangkok");
   assert.equal(stateSlug("AB", "CA"), "alberta");
   assert.equal(stateSlug("CDMX", "MX"), "mexico-city");
-  assert.equal(stateLabel("SP", "BR"), "Sao Paulo");
+  assert.equal(stateLabel("SP", "BR"), "São Paulo");
   assert.equal(stateLabel("TX", "US"), "Texas");
   assert.equal(stateLabel("Basel-Stadt", "CH"), "Basel-Stadt");
   assert.equal(stateLabel("Flanders", "BE"), "Flanders");
@@ -130,4 +130,36 @@ test("state slugs use the full region name", () => {
   const legacy = filterExchanges(views, { q: "", state: "tx", country: "", network: "", fees: false });
   assert.ok(legacy.some((exchange) => exchange.slug === "alamo-barter"));
   assert.ok(legacy.every((exchange) => exchange.state_region === "TX"));
+});
+
+test("browse-by-state lists only U.S. states and DC; other regions live under their country", async () => {
+  const { decorate, isUsGroup } = await import("../src/lib/directory");
+  const { views, states } = decorate(seed);
+  const us = stateGroups(seed);
+  const usSlugs = [...us.values()].filter((group) => isUsGroup(group)).map((group) => group.slug).sort();
+  assert.deepEqual(states.map((state) => state.slug).sort(), usSlugs);
+  for (const slug of ["ontario", "alberta", "lombardy", "abruzzo", "delhi", "bangkok", "tokyo", "sao-paulo", "flanders"]) {
+    assert.equal(states.some((state) => state.slug === slug), false, slug);
+  }
+  assert.equal(states.some((state) => state.slug === "texas"), true);
+  const total = states.reduce((sum, state) => sum + state.count, 0);
+  assert.equal(total, seed.filter((exchange) => exchange.country === "US" && exchange.state_region).length);
+  const barterpay = views.find((view) => view.slug === "barterpay");
+  assert.equal(barterpay?.state_slug, null);
+  assert.equal(barterpay?.country_slug, "ca");
+  assert.equal(views.find((view) => view.slug === "alamo-barter")?.state_slug, "texas");
+  const filtered = filterExchanges(views, { q: "", state: "ontario", country: "", network: "", fees: false });
+  assert.ok(filtered.some((exchange) => exchange.slug === "barterpay"));
+});
+
+test("every U.S. listing has a real U.S. state or DC code", () => {
+  const valid = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+  for (const exchange of seed.filter((entry) => entry.country === "US")) {
+    assert.ok(exchange.state_region && valid.has(exchange.state_region), `${exchange.slug} ${exchange.state_region}`);
+  }
+  assert.equal(seed.find((entry) => entry.slug === "atlantic-barter")?.city, "Wilmington");
+  assert.equal(seed.find((entry) => entry.slug === "trade-network")?.city, "Grand Rapids");
+  const ctx = seed.find((entry) => entry.slug === "ctx-club");
+  assert.equal(ctx?.state_region, "CA");
+  assert.equal(ctx?.website, null);
 });
