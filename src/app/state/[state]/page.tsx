@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { CountView } from "@/components/CountView";
 import { DirectoryPage } from "@/components/DirectoryPage";
 import { getExchanges } from "@/lib/catalog";
-import { resolveStateSlug, stateGroups } from "@/lib/directory";
+import { isUsGroup, resolveStateSlug, stateGroups } from "@/lib/directory";
 import { countryName } from "@/lib/places";
 import { getStateSponsor } from "@/lib/sponsors";
 import { shareMetadata } from "@/lib/og";
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { group, redirectTo } = await load(state);
   if (redirectTo) permanentRedirect(redirectTo);
   if (!group) return { title: "State not listed" };
+  if (!isUsGroup(group)) permanentRedirect(`/country/${(group.country || "").toLowerCase()}`);
   const place = placeName(group);
   const title = `Barter exchanges in ${place}`;
   const description = `Business trade exchanges based in ${place}. Published fees are shown. Missing figures stay marked Not published.`;
@@ -41,6 +42,7 @@ export default async function StatePage({ params, searchParams }: Params) {
   const { group, redirectTo } = await load(state);
   if (redirectTo) permanentRedirect(redirectTo);
   if (!group) notFound();
+  if (!isUsGroup(group)) permanentRedirect(`/country/${(group.country || "").toLowerCase()}`);
   const place = placeName(group);
   const sponsor = await getStateSponsor([group.stateRegion, group.slug, group.label]);
   return (
