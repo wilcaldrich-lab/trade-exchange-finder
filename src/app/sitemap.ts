@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getExchanges } from "@/lib/catalog";
-import { countryGroups, stateGroups } from "@/lib/directory";
+import { countryGroups, isUsGroup, stateGroups } from "@/lib/directory";
 import { siteUrl } from "@/lib/site";
 
 const SITEMAP_UPDATED = new Date("2026-11-12T00:00:00.000Z");
@@ -21,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${origin}/exchange/${exchange.slug}`,
     lastModified: exchange.last_checked ? new Date(`${exchange.last_checked}T00:00:00Z`) : SITEMAP_UPDATED,
   }));
-  const states = [...stateGroups(exchanges).keys()].map((slug) => ({
+  const states = [...stateGroups(exchanges).entries()].filter(([, group]) => isUsGroup(group)).map(([slug]) => ({
     url: `${origin}/state/${slug}`,
     lastModified: SITEMAP_UPDATED,
   }));
