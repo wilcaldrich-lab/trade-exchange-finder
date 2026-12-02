@@ -55,13 +55,13 @@ const addedRound3 = new Map([
   ["barter-bureau", "EG"],
 ]);
 
-test("seed file has 71 unique sourced exchanges", () => {
+test("seed file has 72 unique sourced exchanges", () => {
   const catalog = JSON.parse(readFileSync(new URL("../data/exchanges.json", import.meta.url), "utf8")) as {
     count: number;
   };
-  assert.equal(catalog.count, 71);
-  assert.equal(seed.length, 71);
-  assert.equal(new Set(seed.map((exchange) => exchange.slug)).size, 71);
+  assert.equal(catalog.count, 72);
+  assert.equal(seed.length, 72);
+  assert.equal(new Set(seed.map((exchange) => exchange.slug)).size, 72);
   assert.equal(
     seed.some((exchange) => exchange.slug === "trade-euro" || exchange.website?.includes("tradeeuro.eu")),
     false,
@@ -76,15 +76,12 @@ test("seed file has 71 unique sourced exchanges", () => {
   for (const exchange of seed) {
     assert.ok(exchange.name);
     assert.ok(exchange.source_urls.length > 0);
-    const expectedDate =
-      rechecked.get(exchange.slug) ??
-      (addedRound3.has(exchange.slug)
-        ? "2026-11-25"
-        : addedRound2.has(exchange.slug)
-          ? "2026-11-24"
-          : addedWorldwide.has(exchange.slug)
-            ? "2026-11-23"
-            : "2026-11-10");
+    // Every listing was re-checked on the live site on 2026-12-01; ctx-club and the
+    // two city corrections (atlantic-barter, trade-network) are dated 2026-12-02.
+    const expectedDate = ["ctx-club", "atlantic-barter", "trade-network"].includes(exchange.slug)
+      ? "2026-12-02"
+      : "2026-12-01";
+    void rechecked;
     assert.equal(exchange.last_checked, expectedDate, exchange.slug);
   }
   assert.equal(addedWorldwide.size, 15);
@@ -145,7 +142,7 @@ test("seed file has 71 unique sourced exchanges", () => {
     assert.equal(exchange.website_http_status, 200);
     assert.ok(exchange.description);
     assert.equal(exchange.networks.length, 0);
-    assert.equal(exchange.last_checked, "2026-11-25");
+    assert.equal(exchange.last_checked, "2026-12-01");
   }
 
   const garanti = seed.find((exchange) => exchange.slug === "garanti-barter");

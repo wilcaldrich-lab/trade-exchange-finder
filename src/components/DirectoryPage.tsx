@@ -97,14 +97,14 @@ export async function DirectoryPage({
           initial={filters}
           states={all.states}
           countries={all.countries}
-          showState={!lockState}
+          showState={!lockState && (!lockCountry || lockCountry === "us")}
           showCountry={!lockCountry}
           featuredSlug={featuredSlug}
         />
       </div>
       {showBrowse ? (
         <section className="mt-8 border-t border-line pt-5">
-          <h2 className="font-display text-2xl leading-tight">Browse by state</h2>
+          <h2 className="font-display text-2xl leading-tight">Browse by U.S. state</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {all.states.map((state) => (
               <li key={state.slug}>
