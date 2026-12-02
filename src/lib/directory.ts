@@ -15,6 +15,10 @@ export type StateGroup = {
   exchanges: Exchange[];
 };
 
+export function isUsGroup(group: { country: string | null }): boolean {
+  return (group.country || "").toUpperCase() === "US";
+}
+
 export function stateGroups(list: Exchange[]): Map<string, StateGroup> {
   const buckets = new Map<string, Exchange[]>();
   for (const exchange of list) {
@@ -83,8 +87,11 @@ export function decorate(list: Exchange[]): {
 } {
   const states = stateGroups(list);
   const countries = countryGroups(list);
+  // "State" means a U.S. state or DC. Regions in other countries (provinces,
+  // Italian regions, Indian states, and so on) are reached through their country.
+  const usStates = [...states.values()].filter((group) => isUsGroup(group));
   const stateByExchange = new Map<string, string>();
-  for (const group of states.values()) {
+  for (const group of usStates) {
     for (const exchange of group.exchanges) stateByExchange.set(exchange.slug, group.slug);
   }
   const views = list.map((exchange) => ({
@@ -94,7 +101,7 @@ export function decorate(list: Exchange[]): {
   }));
   return {
     views,
-    states: [...states.values()]
+    states: usStates
       .map((group) => ({ slug: group.slug, label: group.label, count: group.exchanges.length }))
       .sort((a, b) => a.label.localeCompare(b.label)),
     countries: [...countries.entries()]
