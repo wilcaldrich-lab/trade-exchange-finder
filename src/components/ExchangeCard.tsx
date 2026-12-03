@@ -5,7 +5,7 @@ import { locationLine } from "@/lib/places";
 
 function quoteClass(value: string) {
   return value === NOT_PUBLISHED
-    ? "mt-0.5 font-mono text-base text-muted"
+    ? "redacted mt-0.5 font-mono text-base text-muted"
     : "mt-0.5 font-mono text-lg text-pine";
 }
 
@@ -24,20 +24,26 @@ export function ExchangeCard({ exchange, featured = false }: { exchange: Exchang
       : exchange.country || "";
 
   return (
-    <article className={`market-card px-4 py-3.5 ${featured ? "market-card-featured" : ""}`}>
+    <article className={`market-card listing-card reveal px-4 py-3.5 ${featured ? "market-card-featured" : ""}`}>
+      <span className="card-scan" aria-hidden="true" />
       <div className="flex items-center justify-between gap-3">
-        <p className={featured ? "kicker kicker-alert" : "kicker"}>{featured ? "Featured" : "Listing"}</p>
+        <p className={`${featured ? "kicker kicker-alert" : "kicker"} listing-tag`}>
+          <span className="tag-idle">{featured ? "Featured" : "Listing"}</span>
+          <span className="tag-hover" aria-hidden="true">
+            ▸ Access granted
+          </span>
+        </p>
         <span className="flex items-center gap-2">
           {symbol ? <span className="font-mono text-xs tracking-[0.14em] text-cyan">{symbol}</span> : null}
           {featured ? <span className="pill pill-featured">Featured</span> : null}
         </span>
       </div>
       <div className="mt-1 flex items-start justify-between gap-3">
-        <h2 className="font-display text-[1.35rem] leading-tight tracking-tight">
+        <h3 className="font-display text-[1.35rem] leading-tight tracking-tight">
           <Link href={`/exchange/${exchange.slug}`} className="decoration-pine underline-offset-4 hover:text-pine-ink hover:underline">
             {exchange.name}
           </Link>
-        </h2>
+        </h3>
       </div>
       <p className="mt-1 text-sm text-muted">
         {placeHref ? (

@@ -27,6 +27,7 @@ export function Footer() {
           <p className="mt-4 text-muted">
             Figures stay blank until an exchange publishes them. Canonical site: barterexchanges.org.
           </p>
+          <p className="kicker caret mt-4" aria-hidden="true">End of transmission</p>
         </div>
       </div>
     </footer>

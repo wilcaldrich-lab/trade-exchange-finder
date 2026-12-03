@@ -158,6 +158,7 @@ export function ExchangeBrowser({
       </form>
       <p className="mt-3 font-mono text-xs uppercase tracking-[0.14em] text-muted" aria-live="polite">
         <span className="live-dot" aria-hidden="true" />
+        <span className="text-cyan" aria-hidden="true">Scan complete // </span>
         <span className="text-pine">{results.length}</span>
         {results.length === 1 ? " exchange" : " exchanges"}
         {results.length !== exchanges.length ? ` of ${exchanges.length}` : ""}

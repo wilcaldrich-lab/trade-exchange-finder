@@ -2,10 +2,13 @@ import Link from "next/link";
 import { after } from "next/server";
 import { headers } from "next/headers";
 import { ExchangeBrowser } from "@/components/ExchangeBrowser";
+import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { NewsletterCta } from "@/components/NewsletterCta";
+import { SectorHead } from "@/components/SectorHead";
 import { getExchanges } from "@/lib/catalog";
 import { decorate } from "@/lib/directory";
+import { daysUntilTuesday, heroStats } from "@/lib/hero-stats";
 import { clientIpFromHeaders, rateLimit } from "@/lib/rate-limit";
 import { filtersActive, filterExchanges, parseFilters, type Filters } from "@/lib/search";
 import { logZeroResult } from "@/lib/search-log";
@@ -24,6 +27,7 @@ export async function DirectoryPage({
   feature = null,
   showBrowse = false,
   newsletterSource = null,
+  hero = false,
 }: {
   searchParams: SearchParams;
   heading: string;
@@ -35,6 +39,7 @@ export async function DirectoryPage({
   feature?: { slug: string; name: string; tagline: string | null } | null;
   showBrowse?: boolean;
   newsletterSource?: string | null;
+  hero?: boolean;
 }) {
   const headerList = await headers();
   const all = decorate(await getExchanges());
@@ -74,11 +79,17 @@ export async function DirectoryPage({
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-3 sm:py-5">
       <JsonLd data={itemList} />
-      <p className="kicker">Trade floor</p>
-      <h1 className="mt-1 font-display text-[1.7rem] leading-tight tracking-tight sm:text-5xl">{heading}</h1>
-      <p className="mt-1.5 max-w-2xl text-sm text-muted sm:text-base">{lede}</p>
+      {hero ? (
+        <Hero heading={heading} lede={lede} stats={heroStats(all.views)} daysToDrop={daysUntilTuesday(new Date())} />
+      ) : (
+        <>
+          <p className="kicker">Trade floor</p>
+          <h1 className="mt-1 font-display text-[1.7rem] leading-tight tracking-tight sm:text-5xl">{heading}</h1>
+          <p className="mt-1.5 max-w-2xl text-sm text-muted sm:text-base">{lede}</p>
+        </>
+      )}
       {newsletterSource ? (
-        <div className="mt-4">
+        <div id="network" className="mt-4 scroll-mt-4">
           <NewsletterCta source={newsletterSource} />
         </div>
       ) : null}
@@ -91,6 +102,13 @@ export async function DirectoryPage({
           {feature.tagline ? <p className="mt-1 text-muted">{feature.tagline}</p> : null}
         </aside>
       ) : null}
+      <div id="floor" className="mt-6 scroll-mt-4">
+        <SectorHead
+          index="01"
+          title="The trade floor"
+          sub="Every listing is a node. Search, filter, then open one to see its published facts."
+        />
+      </div>
       <div className="mt-3">
         <ExchangeBrowser
           exchanges={scoped}
@@ -103,8 +121,8 @@ export async function DirectoryPage({
         />
       </div>
       {showBrowse ? (
-        <section className="mt-8 border-t border-line pt-5">
-          <h2 className="font-display text-2xl leading-tight">Browse by U.S. state</h2>
+        <section className="mt-10 pt-2">
+          <SectorHead index="02" title="Browse by U.S. state" sub="Pick a sector to see only its exchanges." />
           <ul className="mt-3 flex flex-wrap gap-2">
             {all.states.map((state) => (
               <li key={state.slug}>
