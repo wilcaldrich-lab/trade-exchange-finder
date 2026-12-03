@@ -5,6 +5,8 @@ export async function logZeroResult(filters: Filters): Promise<void> {
   if (!databaseUrl()) return;
   if (!filters.q && !filters.state && !filters.country && !filters.network && !filters.fees) return;
   const text = scrubQuery(filters.q || "");
+  // Crawlers follow the unfilled schema.org SearchAction template literally. Not a real search.
+  if (text.includes("{search_term_string}")) return;
   const payload = JSON.stringify({
     state: filters.state,
     country: filters.country,
