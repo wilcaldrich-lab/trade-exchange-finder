@@ -1,12 +1,13 @@
 import { getExchanges } from "@/lib/catalog";
 import { decorate } from "@/lib/directory";
+import { locationLine } from "@/lib/places";
 
 function Run({ items }: { items: string[] }) {
   return (
     <span className="ticker-run">
       {items.map((item, index) => (
         <span key={`${index}-${item}`}>
-          {index > 0 ? <span className="ticker-sep">{" // "}</span> : null}
+          {index > 0 ? <span className="ticker-sep">{" ◆ "}</span> : null}
           {item}
         </span>
       ))}
@@ -14,19 +15,26 @@ function Run({ items }: { items: string[] }) {
   );
 }
 
+// Every item is a real listing from the directory (name and place as published).
 export async function Ticker() {
-  const { views, states } = decorate(await getExchanges());
-  const busiest = [...states].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+  const { views } = decorate(await getExchanges());
   const items = [
-    `${views.length} EXCHANGES`,
-    "TRADE DOLLARS",
-    ...busiest.map((state) => `${state.label.toUpperCase()} ${state.count}`),
-    "FEES WHEN PUBLISHED",
+    `${views.length} NODES INDEXED`,
+    ...views.map((exchange) => {
+      const place = locationLine(exchange);
+      return `${exchange.name}${place && place !== "Not published" ? ` — ${place}` : ""}`.toUpperCase();
+    }),
   ];
+  const chars = items.reduce((sum, item) => sum + item.length + 3, 0);
+  const seconds = Math.max(60, Math.round(chars / 16));
 
   return (
     <div className="ticker" aria-hidden="true">
-      <div className="ticker-track">
+      <span className="ticker-badge">
+        <span className="live-dot" />
+        Live feed
+      </span>
+      <div className="ticker-track" style={{ animationDuration: `${seconds}s` }}>
         <Run items={items} />
         <Run items={items} />
       </div>
