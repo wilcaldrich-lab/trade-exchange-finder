@@ -45,6 +45,7 @@ export default function Home({ searchParams }: { searchParams: SearchParams }) {
         lede="Local trade exchanges for businesses. A blank fee means the exchange has not published it."
         canonical="/"
         showBrowse
+        hero
         newsletterSource="home"
       />
     </>

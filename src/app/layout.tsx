@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Orbitron, Share_Tech_Mono } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
+import { FxBackground } from "@/components/FxBackground";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { Header } from "@/components/Header";
 import { SponsorBar } from "@/components/SponsorBar";
@@ -66,6 +67,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:border focus:border-cyan focus:bg-card focus:px-3 focus:py-2">
           Skip to content
         </a>
+        <FxBackground />
         <SponsorBar sponsor={bar} />
         <Header />
         <Ticker />
