@@ -5,10 +5,10 @@ export function Header() {
     <header className="site-header relative border-b border-line">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5">
         <Link href="/" className="flex min-w-0 items-center gap-2">
-          <span className="mark">Bx</span>
+          <span className="mark" aria-hidden="true">Bx</span>
           <span className="min-w-0">
             <span className="kicker block">Trade exchange finder</span>
-            <span className="block font-display text-lg leading-none tracking-tight sm:text-[1.35rem]">Barter Exchanges</span>
+            <span className="brand-name block font-display text-lg leading-none tracking-tight sm:text-[1.35rem]">Barter Exchanges</span>
           </span>
         </Link>
         <nav aria-label="Primary" className="flex w-full items-center justify-end gap-1 text-sm sm:w-auto">

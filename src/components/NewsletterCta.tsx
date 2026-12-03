@@ -8,17 +8,18 @@ export function NewsletterCta({ source }: { source: string }) {
   const headingId = `roundup-${source.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "")}`;
 
   return (
-    <section aria-labelledby={headingId} className="newsletter-cta market-card px-4 py-4 sm:px-6 sm:py-5">
+    <section aria-labelledby={headingId} className="newsletter-cta market-card reveal px-4 py-4 sm:px-6 sm:py-5">
       <div className="newsletter-cta-bar" aria-hidden="true" />
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0 lg:max-w-xl">
           <p className="kicker">
             <span className="live-dot" aria-hidden="true" />
-            Weekly note
+            Encrypted channel open
           </p>
-          <h2 id={headingId} className="mt-2 font-display text-[1.55rem] leading-tight sm:text-3xl">
-            {HEADLINE}
+          <h2 id={headingId} className="mt-2 font-display text-[1.7rem] leading-tight sm:text-4xl">
+            Join the network
           </h2>
+          <p className="newsletter-sub">{HEADLINE}</p>
           <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">{VALUE}</p>
         </div>
         <div className="w-full min-w-0 lg:max-w-md lg:shrink-0">
