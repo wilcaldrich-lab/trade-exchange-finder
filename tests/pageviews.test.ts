@@ -4,6 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { config, isHumanPageRequest, shouldCountView } from "../src/proxy";
 import { isSamePageRefresh } from "../src/lib/bots";
+import { isCountablePath, shouldAcceptBeacon } from "../src/lib/pageview-beacon";
 import { recordPageview } from "../src/lib/pageviews";
 
 function walk(dir: string): string[] {
@@ -41,7 +42,7 @@ test("404 path produces no insert", () => {
     .filter((file) => readFileSync(file, "utf8").includes("recordPageview("))
     .map((file) => file.split(path.sep).join("/"))
     .sort();
-  assert.deepEqual(callers, ["src/components/CountView.tsx", "src/lib/pageviews.ts"]);
+  assert.deepEqual(callers, ["src/app/api/pv/route.ts", "src/lib/pageviews.ts"]);
 
   const notFound = readFileSync("src/app/not-found.tsx", "utf8");
   assert.doesNotMatch(notFound, /CountView|recordPageview/);
@@ -102,4 +103,40 @@ test("sponsor /go clicks skip bots", () => {
   const source = readFileSync("src/app/go/[sponsor]/route.ts", "utf8");
   assert.equal((source.match(/if \(humanClick\(request\)\) await logSponsorClick/g) || []).length, 2);
   assert.doesNotMatch(source.replace(/if \(humanClick\(request\)\) await logSponsorClick/g, ""), /logSponsorClick\(slug/);
+});
+
+test("pageviews are counted from the browser beacon, not from the server render", () => {
+  const component = readFileSync("src/components/CountView.tsx", "utf8");
+  assert.match(component, /^"use client"/);
+  assert.match(component, /\/api\/pv/);
+  assert.doesNotMatch(component, /recordPageview|next\/headers/);
+});
+
+test("beacon accepts only countable paths from same-origin browsers", () => {
+  const browser = new Headers({ "user-agent": "Mozilla/5.0 Chrome/131", "accept-language": "en-US", "sec-fetch-site": "same-origin" });
+  assert.equal(shouldAcceptBeacon(browser), true);
+  assert.equal(shouldAcceptBeacon(new Headers({ "user-agent": "Mozilla/5.0 Chrome/131", "accept-language": "en-US" })), true);
+  assert.equal(shouldAcceptBeacon(new Headers({ "user-agent": "Mozilla/5.0 Chrome/131" })), false);
+  assert.equal(shouldAcceptBeacon(new Headers({ "user-agent": "HeadlessChrome/131", "accept-language": "en" })), false);
+  assert.equal(shouldAcceptBeacon(new Headers({ "user-agent": "Mozilla/5.0", "accept-language": "en", "sec-fetch-site": "cross-site" })), false);
+  for (const ok of ["/", "/sponsor", "/submit", "/guide", "/privacy", "/exchange/itex", "/state/texas", "/country/gb"]) {
+    assert.equal(isCountablePath(ok), true, ok);
+  }
+  for (const bad of ["", "/api/pv", "/go/x", "/exchange/", "/exchange/a/b", "/exchange/UP", "//evil.com", "/random", 5, null, "/exchange/" + "a".repeat(200)]) {
+    assert.equal(isCountablePath(bad), false, String(bad));
+  }
+});
+
+test("beacon route answers 204 and ignores bad input", async () => {
+  const { POST } = await import("../src/app/api/pv/route");
+  const headers = { "content-type": "application/json", "user-agent": "Mozilla/5.0 Chrome/131", "accept-language": "en" };
+  for (const init of [
+    { headers: { ...headers, "content-type": "text/plain" }, body: "{}" },
+    { headers, body: "not json" },
+    { headers, body: JSON.stringify({ path: "/api/admin/stats" }) },
+    { headers: { ...headers, "user-agent": "curl/8" }, body: JSON.stringify({ path: "/" }) },
+  ]) {
+    const response = await POST(new Request("https://barterexchanges.org/api/pv", { method: "POST", ...init }));
+    assert.equal(response.status, 204);
+  }
 });
