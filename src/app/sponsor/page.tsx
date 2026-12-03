@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="market-card px-4 py-3">
+    <div className="market-card reveal px-4 py-3">
       <p className="term-label">{label}</p>
       <p className="mt-1 font-mono text-4xl text-pine tabular-nums">{value.toLocaleString("en-US")}</p>
     </div>
@@ -42,7 +42,7 @@ export default async function SponsorPage({ searchParams }: { searchParams: Sear
           Payment received. Thanks! I&apos;ll email you within one business day to set up your placement.
         </p>
       ) : null}
-      <p className="kicker">Sponsor</p>
+      <p className="kicker">Open channel // Sponsor</p>
       <h1 className="mt-2 font-display text-3xl leading-tight tracking-tight sm:text-4xl">Put your exchange in front of owners who are already looking</h1>
       <p className="mt-3 max-w-2xl text-muted">
         Two placements. Pay on Stripe, or send an inquiry if you have a question first.
@@ -64,7 +64,8 @@ export default async function SponsorPage({ searchParams }: { searchParams: Sear
       </section>
 
       <section className="mt-8 grid gap-3 sm:grid-cols-2">
-        <div className="market-card market-card-featured flex flex-col px-4 py-4">
+        <div className="market-card market-card-featured reveal flex flex-col px-4 py-4">
+          <p className="kicker kicker-alert">Transmission 01</p>
           <h2 className="font-display text-2xl leading-tight">Featured state listing</h2>
           <p className="mt-2 font-mono text-4xl text-pine">$49<span className="text-lg text-muted">/month</span></p>
           <p className="mt-2 text-sm leading-relaxed">
@@ -76,7 +77,8 @@ export default async function SponsorPage({ searchParams }: { searchParams: Sear
             </a>
           </div>
         </div>
-        <div className="market-card flex flex-col px-4 py-4">
+        <div className="market-card reveal flex flex-col px-4 py-4">
+          <p className="kicker">Transmission 02</p>
           <h2 className="font-display text-2xl leading-tight">Newsletter slot</h2>
           <p className="mt-2 font-mono text-4xl text-cyan">$25<span className="text-lg text-muted">/week</span></p>
           <p className="mt-2 text-sm leading-relaxed">
