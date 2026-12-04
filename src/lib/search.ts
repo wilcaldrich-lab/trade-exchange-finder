@@ -1,5 +1,4 @@
-import type { Exchange, ExchangeView } from "@/lib/exchange";
-import { publishesFees } from "@/lib/exchange";
+import { publishesFees, sortExchangesByName, type Exchange, type ExchangeView } from "@/lib/exchange";
 import { stateLabel, stateSlug } from "@/lib/places";
 
 export type Filters = {
@@ -83,7 +82,7 @@ function stateMatches(exchange: Exchange, filter: string): boolean {
 }
 
 export function filterExchanges<T extends Exchange>(list: T[], filters: Filters): T[] {
-  return list.filter((exchange) => {
+  const matches = list.filter((exchange) => {
     if (filters.country && countryOf(exchange) !== filters.country) return false;
     if (filters.state && !stateMatches(exchange, filters.state)) return false;
     if (filters.network && !exchange.networks.includes(filters.network)) return false;
@@ -91,6 +90,7 @@ export function filterExchanges<T extends Exchange>(list: T[], filters: Filters)
     if (filters.q && !matchesQuery(exchange, filters.q)) return false;
     return true;
   });
+  return sortExchangesByName(matches);
 }
 
 export function scrubQuery(query: string): string {

@@ -1,4 +1,4 @@
-import type { Exchange, ExchangeView } from "@/lib/exchange";
+import { sortExchangesByName, type Exchange, type ExchangeView } from "@/lib/exchange";
 import { countryName, stateLabel, stateSlug } from "@/lib/places";
 
 export type PlaceLink = {
@@ -32,7 +32,7 @@ export function stateGroups(list: Exchange[]): Map<string, StateGroup> {
   const groups = new Map<string, StateGroup>();
   const used = new Set<string>();
   for (const id of [...buckets.keys()].sort()) {
-    const exchanges = buckets.get(id) || [];
+    const exchanges = sortExchangesByName(buckets.get(id) || []);
     const first = exchanges[0];
     if (!first?.state_region) continue;
     const base = stateSlug(first.state_region, first.country);
@@ -77,6 +77,7 @@ export function countryGroups(list: Exchange[]): Map<string, Exchange[]> {
     current.push(exchange);
     groups.set(slug, current);
   }
+  for (const [slug, exchanges] of groups) groups.set(slug, sortExchangesByName(exchanges));
   return groups;
 }
 

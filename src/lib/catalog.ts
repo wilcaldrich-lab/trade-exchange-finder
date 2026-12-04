@@ -16,7 +16,7 @@ export function loadSeedExchanges(): Exchange[] {
 
 const readExchanges = unstable_cache(
   async (): Promise<Exchange[]> => {
-    const rows = await query<Record<string, unknown>>("SELECT * FROM entries ORDER BY name ASC");
+    const rows = await query<Record<string, unknown>>("SELECT * FROM entries ORDER BY lower(name) ASC, name ASC");
     const exchanges = rows
       .map((row) => toExchange(row))
       .filter((row): row is Exchange => row !== null);

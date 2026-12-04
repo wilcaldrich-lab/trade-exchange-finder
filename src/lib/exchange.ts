@@ -102,6 +102,14 @@ export function toExchange(raw: Record<string, unknown>): Exchange | null {
   };
 }
 
+export function compareExchangeNames(a: string, b: string): number {
+  return a.localeCompare(b, "en", { sensitivity: "base" });
+}
+
+export function sortExchangesByName<T extends { name: string }>(list: T[]): T[] {
+  return [...list].sort((a, b) => compareExchangeNames(a.name, b.name));
+}
+
 export function exchangesFromUnknown(raw: unknown): Exchange[] {
   const list =
     raw && typeof raw === "object" && "exchanges" in raw
@@ -114,7 +122,7 @@ export function exchangesFromUnknown(raw: unknown): Exchange[] {
     const exchange = toExchange(item as Record<string, unknown>);
     if (exchange) exchanges.push(exchange);
   }
-  return exchanges.sort((a, b) => a.name.localeCompare(b.name));
+  return sortExchangesByName(exchanges);
 }
 
 export function knownNetwork(value: string): boolean {
