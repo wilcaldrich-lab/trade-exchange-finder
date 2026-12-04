@@ -3,8 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ExchangeCard } from "@/components/ExchangeCard";
-import type { ExchangeView } from "@/lib/exchange";
-import { NETWORK_OPTIONS } from "@/lib/exchange";
+import { compareExchangeNames, NETWORK_OPTIONS, sortExchangesByName, type ExchangeView } from "@/lib/exchange";
 import type { PlaceLink } from "@/lib/directory";
 import { filterExchanges, toQuery, type Filters } from "@/lib/search";
 
@@ -61,9 +60,12 @@ export function ExchangeBrowser({
   }
 
   const results = useMemo(() => {
-    const filtered = filterExchanges(exchanges, filters);
+    const filtered = sortExchangesByName(filterExchanges(exchanges, filters));
     if (!featuredSlug) return filtered;
-    return [...filtered].sort((a, b) => Number(b.slug === featuredSlug) - Number(a.slug === featuredSlug));
+    return [...filtered].sort((a, b) => {
+      const featured = Number(b.slug === featuredSlug) - Number(a.slug === featuredSlug);
+      return featured || compareExchangeNames(a.name, b.name);
+    });
   }, [exchanges, filters, featuredSlug]);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {

@@ -387,3 +387,20 @@ test("migration file creates the directory tables", () => {
     assert.match(sql, new RegExp(`CREATE TABLE IF NOT EXISTS ${table}`));
   }
 });
+
+test("listings sort alphabetically by name, ignoring case", () => {
+  const catalog = readFileSync(new URL("../src/lib/catalog.ts", import.meta.url), "utf8");
+  assert.match(catalog, /ORDER BY lower\(name\) ASC, name ASC/);
+  const names = seed.map((exchange) => exchange.name);
+  const expected = [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
+  assert.deepEqual(names, expected);
+  const itex = names.indexOf("ITEX");
+  const ims = names.indexOf("IMS Barter");
+  const colorado = names.indexOf("iTrade Colorado");
+  const pay = names.indexOf("iTrade Pay");
+  const local = names.indexOf("Local Trade Partners");
+  assert.ok(itex > -1 && ims > -1 && colorado > -1 && pay > -1 && local > -1);
+  assert.ok(ims < itex && itex < colorado && colorado < pay && pay < local);
+  assert.notEqual(names[names.length - 1], "iTrade Pay");
+  assert.notEqual(names[names.length - 2], "iTrade Colorado");
+});
