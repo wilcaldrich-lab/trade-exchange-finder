@@ -78,12 +78,24 @@ test("seed file has 72 unique sourced exchanges", () => {
     assert.ok(exchange.source_urls.length > 0);
     // Every listing was re-checked on the live site on 2026-12-01; ctx-club and the
     // two city corrections (atlantic-barter, trade-network) are dated 2026-12-02.
-    const expectedDate = ["ctx-club", "atlantic-barter", "trade-network"].includes(exchange.slug)
-      ? "2026-12-02"
-      : "2026-12-01";
+    const expectedDate = exchange.slug === "itex"
+      ? "2026-12-04"
+      : ["ctx-club", "atlantic-barter", "trade-network"].includes(exchange.slug)
+        ? "2026-12-02"
+        : "2026-12-01";
     void rechecked;
     assert.equal(exchange.last_checked, expectedDate, exchange.slug);
   }
+  const itex = seed.find((exchange) => exchange.slug === "itex");
+  assert.ok(itex);
+  assert.equal(itex.year_founded, 1985);
+  assert.equal(itex.approx_member_count, 10000);
+  assert.equal(itex.monthly_dues, "$25 cash + 10 ITEX dollars");
+  assert.equal(itex.annual_dues, "None");
+  assert.equal(itex.joining_fee, "TBD by local franchise");
+  assert.match(itex.description ?? "", /ITEX enables businesses to exchange products and services using our proprietary technology/);
+  assert.equal(itex.source_urls.includes("https://www.otcmarkets.com/stock/ITEX/profile"), true);
+
   assert.equal(addedWorldwide.size, 15);
   for (const [slug, country] of addedWorldwide) {
     const exchange = seed.find((item) => item.slug === slug);

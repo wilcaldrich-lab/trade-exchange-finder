@@ -1,8 +1,8 @@
 {
-  "generated_on": "2026-12-02",
+  "generated_on": "2026-12-04",
   "timezone": "America/New_York",
   "count": 72,
-  "notes": "Every value is taken from a public IRTA or NATE directory listing and/or the exchange's own website, checked with curl on 2026-11-10 (America/New_York). Fields are null when a figure was not published. cash_fee_percent is set only when the site states a single percentage; plan ranges and qualitative fee language are in fees_notes. Software vendors (Trade Studio, VirtualBarter), parked domains, and non-exchange IRTA listings were omitted. Several additional directory members had websites that failed TLS or returned only a captcha/challenge and are not included. Fifteen exchanges from the 2026-11-23 candidate file were appended on 2026-11-24. Their last_checked date is 2026-11-23. Nine more exchanges from the 2026-11-24 round-2 candidate file were appended the same day. Their last_checked date is 2026-11-24. classification and evidence were not copied. Seven more exchanges were checked live on 2026-11-25 and appended the same day. Their last_checked date is 2026-11-25. On 2026-12-01, last_checked and website_http_status were refreshed for all 71 listings after a live site check; two contact emails were lowercased and four international phone numbers were given a leading +. On 2026-12-02 the IRTA and NATE directories were cross-checked again: CTX Club was added, and two city corrections were made from each exchange's own published address (Atlantic Barter, Trade Network).",
+  "notes": "Every value is taken from a public IRTA or NATE directory listing and/or the exchange's own website, checked with curl on 2026-11-10 (America/New_York). Fields are null when a figure was not published. cash_fee_percent is set only when the site states a single percentage; plan ranges and qualitative fee language are in fees_notes. Software vendors (Trade Studio, VirtualBarter), parked domains, and non-exchange IRTA listings were omitted. Several additional directory members had websites that failed TLS or returned only a captcha/challenge and are not included. Fifteen exchanges from the 2026-11-23 candidate file were appended on 2026-11-24. Their last_checked date is 2026-11-23. Nine more exchanges from the 2026-11-24 round-2 candidate file were appended the same day. Their last_checked date is 2026-11-24. classification and evidence were not copied. Seven more exchanges were checked live on 2026-11-25 and appended the same day. Their last_checked date is 2026-11-25. On 2026-12-01, last_checked and website_http_status were refreshed for all 71 listings after a live site check; two contact emails were lowercased and four international phone numbers were given a leading +. On 2026-12-02 the IRTA and NATE directories were cross-checked again: CTX Club was added, and two city corrections were made from each exchange's own published address (Atlantic Barter, Trade Network). On 2026-12-04 the ITEX listing was updated from corrections Steve White emailed on 2026-12-03, including the OTC Markets profile text and source.",
   "primary_directory_sources": [
     "https://irta.com/member-directory/",
     "https://nate.tradestudio.com/member_directory.aspx"
@@ -1214,15 +1214,15 @@
       "phone": "800-277-9722",
       "email": "support@itex.com",
       "networks": [],
-      "description": "ITEX is a U.S.-based franchised business trade-exchange network. Member businesses sell goods or services for ITEX dollars and spend those credits with other members through a national directory, website, and mobile app. Local offices operate as ITEX franchisees in many U.S. markets and in Canada (including Toronto and Montreal). ITEX’s site states that Carolina Trade Exchange members are now part of the ITEX network. This is proposed as one network listing, not a separate listing for each franchise office.",
+      "description": "ITEX enables businesses to exchange products and services using our proprietary technology and utilizing ITEX dollars (\"ITEX dollars\"). ITEX dollars are only usable by member businesses (our \"members\") to acquire products and services without exchanging cash. We service our member businesses through our franchise network (individually, \"franchisee\" and together, the \"Franchise Network\") in the United States and Canada. We administer the trading community and provide record-keeping and payment transaction processing services for our members. We generate revenue by charging percentage-based transaction fees, association fees, and other fees assessed in United States dollars and Canadian dollars where applicable (collectively and as reported on our financial statements, \"USD\" or \"Cash\").",
       "cash_fee_percent": 6,
-      "monthly_dues": null,
-      "annual_dues": null,
-      "joining_fee": null,
-      "fees_notes": "Published on itex.com: 6% cash transaction fee when a member sells or buys, plus $25 cash and 10 ITEX dollars monthly (every 4 weeks). Franchise inquiries use franchises@itex.com.",
-      "approx_member_count": null,
-      "member_count_notes": "The corporate site says '1,000's of businesses across hundreds of industries' and 'thousands of participating members.' No single audited headcount was published on the pages checked.",
-      "year_founded": null,
+      "monthly_dues": "$25 cash + 10 ITEX dollars",
+      "annual_dues": "None",
+      "joining_fee": "TBD by local franchise",
+      "fees_notes": "The 6% cash transaction fee was previously published on itex.com. Monthly dues, annual dues, and the joining fee were confirmed by ITEX on 2026-12-03. Franchise inquiries use franchises@itex.com.",
+      "approx_member_count": 10000,
+      "member_count_notes": "Provided by ITEX on 2026-12-03.",
+      "year_founded": 1985,
       "source_urls": [
         "https://www.itex.com/",
         "https://www.itex.com/Help/ContactUs.aspx",
@@ -1230,10 +1230,11 @@
         "https://www.itex.com/CTE/",
         "https://omaha.itex.com/AboutUs.aspx",
         "https://lasvegas.itex.com/AboutUs.aspx",
-        "https://www.otcmarkets.com/file/company/financial-report/500326/content"
+        "https://www.otcmarkets.com/file/company/financial-report/500326/content",
+        "https://www.otcmarkets.com/stock/ITEX/profile"
       ],
       "website_http_status": 200,
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-04"
     },
     {
       "name": "Bartercard Australia",
