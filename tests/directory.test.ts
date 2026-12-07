@@ -45,6 +45,12 @@ const addedRound2 = new Map([
   ["barter-japan", "JP"],
 ]);
 
+const addedRound4 = new Map([
+  ["ozone-nz", "NZ"],
+  ["b2b-barter", "AU"],
+  ["corporate-barter", "IN"],
+]);
+
 const addedRound3 = new Map([
   ["garanti-barter", "TR"],
   ["oneuptrade", "IN"],
@@ -55,13 +61,13 @@ const addedRound3 = new Map([
   ["barter-bureau", "EG"],
 ]);
 
-test("seed file has 72 unique sourced exchanges", () => {
+test("seed file has 75 unique sourced exchanges", () => {
   const catalog = JSON.parse(readFileSync(new URL("../data/exchanges.json", import.meta.url), "utf8")) as {
     count: number;
   };
-  assert.equal(catalog.count, 72);
-  assert.equal(seed.length, 72);
-  assert.equal(new Set(seed.map((exchange) => exchange.slug)).size, 72);
+  assert.equal(catalog.count, 75);
+  assert.equal(seed.length, 75);
+  assert.equal(new Set(seed.map((exchange) => exchange.slug)).size, 75);
   assert.equal(
     seed.some((exchange) => exchange.slug === "trade-euro" || exchange.website?.includes("tradeeuro.eu")),
     false,
@@ -80,7 +86,9 @@ test("seed file has 72 unique sourced exchanges", () => {
     // two city corrections (atlantic-barter, trade-network) are dated 2026-12-02.
     const expectedDate = exchange.slug === "itex"
       ? "2026-12-04"
-      : ["ctx-club", "atlantic-barter", "trade-network"].includes(exchange.slug)
+      : addedRound4.has(exchange.slug)
+        ? "2026-12-07"
+        : ["ctx-club", "atlantic-barter", "trade-network"].includes(exchange.slug)
         ? "2026-12-02"
         : "2026-12-01";
     void rechecked;
@@ -403,4 +411,59 @@ test("listings sort alphabetically by name, ignoring case", () => {
   assert.ok(ims < itex && itex < colorado && colorado < pay && pay < local);
   assert.notEqual(names[names.length - 1], "iTrade Pay");
   assert.notEqual(names[names.length - 2], "iTrade Colorado");
+});
+
+
+test("round-4 exchanges (Ozone, B2B Barter, Corporate Barter) are in the seed with their checked facts", () => {
+  assert.equal(addedRound4.size, 3);
+  for (const [slug, country] of addedRound4) {
+    const exchange = seed.find((item) => item.slug === slug);
+    assert.ok(exchange, slug);
+    assert.equal(exchange.country, country);
+    assert.equal(exchange.website_http_status, 200);
+    assert.equal(exchange.last_checked, "2026-12-07");
+    assert.ok(exchange.description);
+    assert.equal(exchange.networks.length, 0);
+    assert.ok(exchange.source_urls.length >= 4, slug);
+  }
+  const ozone = seed.find((exchange) => exchange.slug === "ozone-nz");
+  assert.ok(ozone);
+  assert.equal(ozone.city, "Auckland");
+  assert.equal(ozone.year_founded, 2007);
+  assert.equal(ozone.cash_fee_percent, null);
+  assert.equal(ozone.phone, "0800 469 663");
+  assert.equal(ozone.email, "admin@ozone.net.nz");
+  assert.match(ozone.fees_notes ?? "", /Terms and Conditions page gives different figures/);
+
+  const b2b = seed.find((exchange) => exchange.slug === "b2b-barter");
+  assert.ok(b2b);
+  assert.equal(b2b.city, "Palmwoods");
+  assert.equal(b2b.state_region, "Queensland");
+  assert.equal(b2b.joining_fee, "$330 one-off, including GST (described as lifetime membership)");
+  assert.match(b2b.monthly_dues ?? "", /\$11/);
+  assert.equal(b2b.cash_fee_percent, null);
+  assert.match(b2b.description ?? "", /distinct from Bartercard Australia/);
+
+  const corporate = seed.find((exchange) => exchange.slug === "corporate-barter");
+  assert.ok(corporate);
+  assert.equal(corporate.city, "New Delhi");
+  assert.equal(corporate.state_region, "Delhi");
+  assert.equal(corporate.approx_member_count, null);
+  assert.match(corporate.description ?? "", /closer to OneUpTrade/);
+});
+
+test("round-4 exchange migration inserts the same 3 slugs once", () => {
+  const sql = readFileSync(new URL("../db/migrations/010_add_round4_exchanges.sql", import.meta.url), "utf8");
+  assert.match(sql, /ON CONFLICT \(slug\) DO NOTHING/);
+  assert.match(sql, /INSERT INTO schema_migrations \(id\)\s+VALUES \('010_add_round4_exchanges'\)/);
+  assert.doesNotMatch(sql, /classification|evidence|DO UPDATE/);
+  for (const slug of addedRound4.keys()) {
+    assert.equal(sql.split(`'${slug}'`).length - 1, 1, slug);
+  }
+  for (const slug of addedRound4.keys()) {
+    const exchange = seed.find((item) => item.slug === slug);
+    assert.ok(exchange);
+    assert.ok(sql.includes((exchange.name).replace(/'/g, "''")), slug);
+    for (const url of exchange.source_urls) assert.ok(sql.includes(url), `${slug} ${url}`);
+  }
 });

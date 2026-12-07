@@ -44,9 +44,29 @@ test("IndexNow key file matches the key the ping script uses", () => {
 });
 
 test("a fee note that says no figure was found does not count as a published fee", () => {
-  const list = loadSeedExchanges().filter((exchange) => exchange.country === "AU");
+  const list = loadSeedExchanges().filter((exchange) => exchange.slug === "bartercard-australia");
+  assert.equal(list.length, 1);
   assert.ok(list[0].fees_notes);
   assert.equal(list[0].cash_fee_percent, null);
   const seo = buildCountrySeo("AU", list);
   assert.match(seo.faq.find((item) => item.q.includes("publish their fees"))!.a, /has not published a fee figure/);
+});
+
+test("countries that gained a listing on 2026-12-07 count it, and fee wording counts only real figures", () => {
+  const all = loadSeedExchanges();
+  const au = buildCountrySeo("AU", all.filter((exchange) => exchange.country === "AU"));
+  assert.equal(au.count, 2);
+  assert.match(au.faq[0].a, /Bartercard Australia/);
+  assert.match(au.faq[0].a, /B2B Barter/);
+  assert.match(au.faq.find((item) => item.q.includes("publish their fees"))!.a, /1 of the 2 listed exchanges/);
+  const nz = buildCountrySeo("NZ", all.filter((exchange) => exchange.country === "NZ"));
+  assert.equal(nz.count, 2);
+  assert.match(nz.faq[0].a, /Ozone/);
+  const india = buildCountrySeo("IN", all.filter((exchange) => exchange.country === "IN"));
+  assert.equal(india.count, 3);
+  assert.match(india.faq[0].a, /Corporate Barter/);
+  for (const seo of [au, nz, india]) {
+    const copy = [...seo.intro, ...seo.faq.map((item) => item.a)].join(" ");
+    assert.doesNotMatch(copy, /\d+(\.\d+)?\s?%/);
+  }
 });
