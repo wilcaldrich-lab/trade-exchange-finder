@@ -7,6 +7,8 @@ import { siteUrl } from "@/lib/site";
 const SITEMAP_UPDATED = new Date("2026-11-12T00:00:00.000Z");
 // /guide gained its "barter by other names" section on this date.
 const GUIDE_UPDATED = new Date("2026-12-07T00:00:00.000Z");
+// /badge (the "Listed on Trade Exchange Finder" badge page) was added on this date.
+const BADGE_UPDATED = new Date("2026-12-07T00:00:00.000Z");
 
 function checked(date: string | null): Date {
   return date ? new Date(`${date}T00:00:00Z`) : SITEMAP_UPDATED;
@@ -21,9 +23,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = siteUrl();
   const exchanges = await getExchanges();
   // The home page changes whenever any listing is re-checked; the other pages are static copy.
-  const pages = ["", "/guide", "/submit", "/sponsor", "/privacy"].map((path) => ({
+  const pages = ["", "/guide", "/submit", "/sponsor", "/privacy", "/badge"].map((path) => ({
     url: `${origin}${path || "/"}`,
-    lastModified: path === "" ? checked(newestCheck(exchanges)) : path === "/guide" ? GUIDE_UPDATED : SITEMAP_UPDATED,
+    lastModified: path === "" ? checked(newestCheck(exchanges)) : path === "/guide" ? GUIDE_UPDATED : path === "/badge" ? BADGE_UPDATED : SITEMAP_UPDATED,
   }));
   const listings = exchanges.map((exchange) => ({
     url: `${origin}/exchange/${exchange.slug}`,

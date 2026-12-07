@@ -1,7 +1,7 @@
 import { isLikelyBot } from "@/lib/bots";
 
 /** Page shapes that can be counted. Anything else is ignored, so junk paths cannot fill the table. */
-const COUNTABLE_PATH = /^\/(?:|sponsor|submit|guide|privacy|(?:exchange|state|country)\/[a-z0-9-]{1,80})$/;
+const COUNTABLE_PATH = /^\/(?:|sponsor|submit|guide|privacy|badge|(?:exchange|state|country)\/[a-z0-9-]{1,80})$/;
 
 export function isCountablePath(path: unknown): path is string {
   return typeof path === "string" && path.length <= 120 && COUNTABLE_PATH.test(path);

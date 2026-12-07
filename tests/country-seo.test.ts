@@ -40,7 +40,8 @@ test("IndexNow key file matches the key the ping script uses", () => {
   const file = new URL(`../public/${key}.txt`, import.meta.url);
   assert.ok(existsSync(file));
   assert.equal(readFileSync(file, "utf8"), key);
-  assert.equal(readdirSync(new URL("../public/", import.meta.url)).length, 1);
+  const others = readdirSync(new URL("../public/", import.meta.url)).filter((name) => name !== `${key}.txt`);
+  assert.deepEqual(others.filter((name) => !/^badge(-dark|-light)?\.svg$/.test(name)), []);
 });
 
 test("a fee note that says no figure was found does not count as a published fee", () => {
