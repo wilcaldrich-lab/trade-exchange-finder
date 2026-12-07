@@ -1,9 +1,16 @@
 import type { MetadataRoute } from "next";
 import { getExchanges } from "@/lib/catalog";
 import { countryGroups, isUsGroup, stateGroups } from "@/lib/directory";
+import { newestCheck } from "@/lib/country-seo";
 import { siteUrl } from "@/lib/site";
 
 const SITEMAP_UPDATED = new Date("2026-11-12T00:00:00.000Z");
+// /guide gained its "barter by other names" section on this date.
+const GUIDE_UPDATED = new Date("2026-12-07T00:00:00.000Z");
+
+function checked(date: string | null): Date {
+  return date ? new Date(`${date}T00:00:00Z`) : SITEMAP_UPDATED;
+}
 
 // Next.js 16.4.6 saves a prerendered metadata sitemap as a static file and
 // ignores its revalidate setting (vercel/next.js#99055). Render on each
@@ -13,21 +20,22 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = siteUrl();
   const exchanges = await getExchanges();
+  // The home page changes whenever any listing is re-checked; the other pages are static copy.
   const pages = ["", "/guide", "/submit", "/sponsor", "/privacy"].map((path) => ({
     url: `${origin}${path || "/"}`,
-    lastModified: SITEMAP_UPDATED,
+    lastModified: path === "" ? checked(newestCheck(exchanges)) : path === "/guide" ? GUIDE_UPDATED : SITEMAP_UPDATED,
   }));
   const listings = exchanges.map((exchange) => ({
     url: `${origin}/exchange/${exchange.slug}`,
-    lastModified: exchange.last_checked ? new Date(`${exchange.last_checked}T00:00:00Z`) : SITEMAP_UPDATED,
+    lastModified: checked(exchange.last_checked),
   }));
-  const states = [...stateGroups(exchanges).entries()].filter(([, group]) => isUsGroup(group)).map(([slug]) => ({
+  const states = [...stateGroups(exchanges).entries()].filter(([, group]) => isUsGroup(group)).map(([slug, group]) => ({
     url: `${origin}/state/${slug}`,
-    lastModified: SITEMAP_UPDATED,
+    lastModified: checked(newestCheck(group.exchanges)),
   }));
-  const countries = [...countryGroups(exchanges).keys()].map((slug) => ({
+  const countries = [...countryGroups(exchanges).entries()].map(([slug, group]) => ({
     url: `${origin}/country/${slug}`,
-    lastModified: SITEMAP_UPDATED,
+    lastModified: checked(newestCheck(group)),
   }));
   return [...pages, ...listings, ...states, ...countries];
 }

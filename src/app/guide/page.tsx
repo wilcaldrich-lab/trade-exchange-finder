@@ -4,10 +4,12 @@ import { CountView } from "@/components/CountView";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl } from "@/lib/site";
 import { shareMetadata } from "@/lib/og";
+import { getExchanges } from "@/lib/catalog";
+import { decorate } from "@/lib/directory";
 
 const title = "How business barter works";
 const description =
-  "A plain explanation of business trade exchanges: trade credits, published fees, IRTA, NATE, and what to ask before joining.";
+  "A plain explanation of business barter and trade exchanges worldwide: trade credits, published fees, IRTA, NATE, other names for barter, and what to ask before joining.";
 
 export const metadata: Metadata = {
   title,
@@ -16,7 +18,8 @@ export const metadata: Metadata = {
   ...shareMetadata({ title, description, url: "/guide" }),
 };
 
-export default function GuidePage() {
+export default async function GuidePage() {
+  const countries = decorate(await getExchanges()).countries;
   return (
     <article className="mx-auto w-full max-w-2xl px-4 py-6">
       <CountView />
@@ -26,7 +29,7 @@ export default function GuidePage() {
           "@type": "Article",
           headline: "How business barter works",
           datePublished: "2026-11-10",
-          dateModified: "2026-11-10",
+          dateModified: "2026-12-07",
           image: absoluteUrl("/opengraph-image"),
           mainEntityOfPage: absoluteUrl("/guide"),
           author: { "@type": "Organization", name: "Trade Exchange Finder" },
@@ -62,6 +65,32 @@ export default function GuidePage() {
       <p className="mt-3 leading-relaxed">
         Universal Currency, shown here as UC, is the name IRTA uses for inter-exchange credit. Some NATE members use the label BANC when they describe trading with other participating exchanges. This directory prints the labels an exchange publishes. It does not score them.
       </p>
+
+      <h2 className="mt-8 font-display text-2xl leading-tight sm:text-3xl">Barter by other names</h2>
+      <p className="mt-3 leading-relaxed">
+        The same idea goes by different names, so a search in your own language may use a different word. This is a vocabulary list, not a list of exchanges.
+      </p>
+      <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
+        <li><strong>Trade exchange, barter exchange, barter network, reciprocal trade.</strong> Common English terms. The “reciprocal trade” wording is the one in IRTA’s own name.</li>
+        <li><strong>Permuta.</strong> Portuguese for an exchange or swap, used for business barter in Brazil and Portugal.</li>
+        <li><strong>Trueque.</strong> The general Spanish word for barter.</li>
+        <li><strong>Circuito di credito commerciale.</strong> Italian for a commercial credit circuit, a mutual-credit network where businesses trade with each other.</li>
+        <li><strong>Ruilhandel, byteshandel, takas.</strong> Dutch, Swedish, and Turkish words for barter or trading goods for goods.</li>
+        <li><strong>Tauschring.</strong> A German term for a swap circle. These are usually local and informal, so they can differ from a commercial trade exchange.</li>
+        <li><strong>WIR.</strong> The Swiss WIR system is a complementary currency that businesses use alongside francs.</li>
+      </ul>
+
+      <h2 className="mt-8 font-display text-2xl leading-tight sm:text-3xl">Listed exchanges by country</h2>
+      <ul className="mt-3 flex flex-wrap gap-2">
+        {countries.map((country) => (
+          <li key={country.slug}>
+            <Link href={`/country/${country.slug}`} className="chip">
+              {country.label}
+              <span className="font-mono text-cyan">{country.count}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
 
       <h2 className="mt-8 font-display text-2xl leading-tight sm:text-3xl">Questions worth asking</h2>
       <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">

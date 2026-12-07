@@ -5,11 +5,12 @@ import type { ReactNode } from "react";
 import { CountView } from "@/components/CountView";
 import { JsonLd } from "@/components/JsonLd";
 import { NewsletterCta } from "@/components/NewsletterCta";
-import { resolveExchange } from "@/lib/catalog";
+import { getExchanges, resolveExchange } from "@/lib/catalog";
 import type { Exchange } from "@/lib/exchange";
 import { NOT_PUBLISHED, formatCashFee, formatCount, formatDate, published } from "@/lib/format";
 import { telHref } from "@/lib/phone";
 import { countryName, locationLine, stateLabel } from "@/lib/places";
+import { countryTerms } from "@/lib/country-seo";
 import { absoluteUrl } from "@/lib/site";
 import { isSafeHttpUrl, websiteLabel } from "@/lib/urls";
 
@@ -23,6 +24,15 @@ function summary(exchange: Exchange): string {
   return `${exchange.name}. Business barter exchange listing.`;
 }
 
+/** "Name: barter exchange in City, Country" so a search for the place can match the listing. */
+function pageTitle(exchange: Exchange): string {
+  const where = [exchange.city, exchange.country && exchange.country.toUpperCase() !== "US" ? countryName(exchange.country) : exchange.state_region]
+    .filter((part): part is string => Boolean(part))
+    .join(", ");
+  const full = where ? `${exchange.name}: barter exchange in ${where}` : exchange.name;
+  return full.length <= 62 ? full : where ? `${exchange.name}, ${exchange.city || where}` : exchange.name;
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const { exchange, redirectTo } = await resolveExchange(slug);
@@ -31,12 +41,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const description = summary(exchange);
   const path = `/exchange/${exchange.slug}`;
   const image = `${path}/opengraph-image`;
+  const title = pageTitle(exchange);
   return {
-    title: exchange.name,
+    title,
     description,
     alternates: { canonical: path },
-    openGraph: { title: exchange.name, description, url: path, images: [image] },
-    twitter: { card: "summary_large_image", title: exchange.name, description, images: [image] },
+    openGraph: { type: "website", siteName: "Trade Exchange Finder", title, description, url: path, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 
@@ -57,6 +68,23 @@ export default async function ExchangePage({ params }: Params) {
   const website = exchange.website && isSafeHttpUrl(exchange.website) ? exchange.website : null;
   const place = locationLine(exchange);
   const linkedSources = exchange.source_urls.filter((url) => isSafeHttpUrl(url));
+  const countryCode = exchange.country ? exchange.country.toLowerCase() : null;
+  const related = countryCode
+    ? (await getExchanges())
+        .filter((other) => other.slug !== exchange.slug && other.country?.toLowerCase() === countryCode)
+        .slice(0, 6)
+    : [];
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Directory", item: absoluteUrl("/") },
+      ...(countryCode
+        ? [{ "@type": "ListItem", position: 2, name: `Barter exchanges in ${countryName(exchange.country)}`, item: absoluteUrl(`/country/${countryCode}`) }]
+        : []),
+      { "@type": "ListItem", position: countryCode ? 3 : 2, name: exchange.name, item: absoluteUrl(`/exchange/${exchange.slug}`) },
+    ],
+  };
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -72,6 +100,9 @@ export default async function ExchangePage({ params }: Params) {
       addressCountry: exchange.country || undefined,
     };
   }
+  if (exchange.year_founded) jsonLd.foundingDate = String(exchange.year_founded);
+  if (exchange.country) jsonLd.areaServed = { "@type": "Country", name: countryName(exchange.country) };
+  jsonLd.mainEntityOfPage = absoluteUrl(`/exchange/${exchange.slug}`);
   if (exchange.phone) jsonLd.telephone = exchange.phone;
   if (exchange.email) jsonLd.email = exchange.email;
 
@@ -79,9 +110,16 @@ export default async function ExchangePage({ params }: Params) {
     <article className="mx-auto w-full max-w-3xl px-4 py-6">
       <CountView />
       <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbs} />
       <p className="kicker">
         <Link href="/" className="hover:text-ink">Directory</Link>
         {place !== NOT_PUBLISHED ? ` · ${place}` : ""}
+        {countryCode === "us" ? (
+          <>
+            {" · "}
+            <Link href="/country/us" className="hover:text-ink">United States</Link>
+          </>
+        ) : null}
       </p>
       <h1 className="mt-2 break-words font-display text-3xl leading-tight tracking-tight sm:text-5xl">{exchange.name}</h1>
       {exchange.networks.length ? (
@@ -158,6 +196,26 @@ export default async function ExchangePage({ params }: Params) {
       <p className="mt-6 text-sm">
         See a mistake? <Link href={`/submit?slug=${exchange.slug}`} className="font-bold underline underline-offset-4">Send a correction</Link>. It is reviewed before anything changes.
       </p>
+      {countryCode ? (
+        <section className="mt-8" aria-label={`More barter exchanges in ${countryName(exchange.country)}`}>
+          <h2 className="font-display text-2xl leading-tight">More barter exchanges in {countryName(exchange.country)}</h2>
+          {related.length ? (
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {related.map((other) => (
+                <li key={other.slug}>
+                  <Link href={`/exchange/${other.slug}`} className="chip">{other.name}</Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <p className="mt-3 text-sm">
+            <Link href={`/country/${countryCode}`} className="font-bold underline underline-offset-4">
+              See all barter exchanges in {countryName(exchange.country)}
+            </Link>
+            . Related terms: {countryTerms(exchange.country).join(" · ")}.
+          </p>
+        </section>
+      ) : null}
       <div className="mt-8">
         <NewsletterCta source={`exchange:${exchange.slug}`} />
       </div>
