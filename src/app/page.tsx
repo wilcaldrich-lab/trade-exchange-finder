@@ -2,23 +2,31 @@ import type { Metadata } from "next";
 import { CountView } from "@/components/CountView";
 import { DirectoryPage } from "@/components/DirectoryPage";
 import { JsonLd } from "@/components/JsonLd";
+import { getExchanges } from "@/lib/catalog";
+import { countryGroups } from "@/lib/directory";
+import { shareMetadata } from "@/lib/og";
 import { siteUrl } from "@/lib/site";
 
-const homeTitle = "Trade Exchange Finder — business barter exchanges";
-const homeDescription =
-  "Find a business barter exchange. Search by name, city, or state, and filter by network and whether fees are published.";
+const homeTitle = "Trade Exchange Finder: compare business barter exchanges worldwide";
 
-export const metadata: Metadata = {
-  title: { absolute: homeTitle },
-  description: homeDescription,
-  alternates: { canonical: "/" },
-  openGraph: { title: homeTitle, description: homeDescription, url: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const exchanges = await getExchanges();
+  const countries = countryGroups(exchanges).size;
+  const description = `Compare ${exchanges.length} business barter and trade exchanges in ${countries} countries, including the US, UK, Canada, Australia, Italy, and Brazil. Search by name, city, or country, and see which fees are published.`;
+  return {
+    title: { absolute: homeTitle },
+    description,
+    alternates: { canonical: "/" },
+    ...shareMetadata({ title: homeTitle, description, url: "/" }),
+  };
+}
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-export default function Home({ searchParams }: { searchParams: SearchParams }) {
+export default async function Home({ searchParams }: { searchParams: SearchParams }) {
   const origin = siteUrl();
+  const exchanges = await getExchanges();
+  const countries = countryGroups(exchanges).size;
   return (
     <>
       <CountView />
@@ -28,7 +36,9 @@ export default function Home({ searchParams }: { searchParams: SearchParams }) {
           "@type": "WebSite",
           name: "Trade Exchange Finder",
           url: origin,
-          description: "A directory of business barter and trade exchanges.",
+          description: "A directory of business barter and trade exchanges around the world.",
+          inLanguage: "en",
+          publisher: { "@id": `${origin}/#organization` },
           potentialAction: {
             "@type": "SearchAction",
             target: {
@@ -39,10 +49,20 @@ export default function Home({ searchParams }: { searchParams: SearchParams }) {
           },
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": `${origin}/#organization`,
+          name: "Trade Exchange Finder",
+          url: origin,
+          description: "An independent directory that compares business barter and trade exchanges. It is not an exchange and does not broker trades.",
+        }}
+      />
       <DirectoryPage
         searchParams={searchParams}
         heading="Find a business barter exchange"
-        lede="Local trade exchanges for businesses. A blank fee means the exchange has not published it."
+        lede={`${exchanges.length} business barter and trade exchanges across ${countries} countries. A blank fee means the exchange has not published it.`}
         canonical="/"
         showBrowse
         hero
