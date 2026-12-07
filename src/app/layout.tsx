@@ -49,6 +49,9 @@ export const metadata: Metadata = {
     description: "Compare business barter exchanges. Unpublished figures stay blank.",
   },
   twitter: { card: "summary_large_image" },
+  verification: {
+    google: "IqDa0Q_2UJAB7Mpaxlo-n6XybBofGDbfwrqLUyv5DmA",
+  },
 };
 
 export const revalidate = 300;
