@@ -21,6 +21,7 @@ export function Footer() {
             <li><Link href="/" className="underline decoration-line underline-offset-4 hover:text-pine-ink">All exchanges</Link></li>
             <li><Link href="/guide" className="underline decoration-line underline-offset-4 hover:text-pine-ink">How business barter works</Link></li>
             <li><Link href="/submit" className="underline decoration-line underline-offset-4 hover:text-pine-ink">Submit a listing</Link></li>
+            <li><Link href="/badge" className="underline decoration-line underline-offset-4 hover:text-pine-ink">Listed-on badge</Link></li>
             <li><Link href="/sponsor" className="underline decoration-line underline-offset-4 hover:text-pine-ink">Sponsor</Link></li>
             <li><Link href="/privacy" className="underline decoration-line underline-offset-4 hover:text-pine-ink">Privacy</Link></li>
           </ul>
