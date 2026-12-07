@@ -98,6 +98,7 @@ test("sitemap lists every exchange, state, and country from the catalog", async 
       `${origin}/submit`,
       `${origin}/sponsor`,
       `${origin}/privacy`,
+      `${origin}/badge`,
     ]);
     for (const exchange of exchanges) expected.add(`${origin}/exchange/${exchange.slug}`);
     for (const [slug, group] of stateGroups(exchanges).entries()) {

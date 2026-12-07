@@ -21,6 +21,16 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["pg"],
   outputFileTracingIncludes: {
     "*": ["./db/migrations/**/*.sql", "./data/exchanges.json"],
+    "/badge-png/[theme]": ["./public/badge.svg", "./public/badge-light.svg"],
+  },
+  async rewrites() {
+    // PNG fallbacks for the badge. Generated from the SVG by /badge-png so no
+    // binary image has to be committed.
+    return [
+      { source: "/badge.png", destination: "/badge-png/dark" },
+      { source: "/badge-dark.png", destination: "/badge-png/dark" },
+      { source: "/badge-light.png", destination: "/badge-png/light" },
+    ];
   },
   turbopack: {
     rules: {
@@ -47,6 +57,19 @@ const nextConfig: NextConfig = {
             value: "max-age=63072000; includeSubDomains; preload",
           },
           { key: "Content-Security-Policy", value: contentSecurityPolicy },
+        ],
+      },
+      {
+        // The "Listed on Trade Exchange Finder" badge is embedded on other
+        // exchanges' websites. Cache it for a day in browsers and a week at the
+        // CDN, and keep serving the cached copy while a new one is fetched.
+        // Deliberately no Cross-Origin-Resource-Policy, so other sites can show it.
+        source: "/:badge(badge|badge-dark|badge-light).:format(svg|png)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000",
+          },
         ],
       },
     ];

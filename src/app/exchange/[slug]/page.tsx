@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { CountView } from "@/components/CountView";
 import { JsonLd } from "@/components/JsonLd";
+import { ListedBadgeSection } from "@/components/ListedBadgeSection";
 import { NewsletterCta } from "@/components/NewsletterCta";
 import { getExchanges, resolveExchange } from "@/lib/catalog";
 import type { Exchange } from "@/lib/exchange";
@@ -196,6 +197,7 @@ export default async function ExchangePage({ params }: Params) {
       <p className="mt-6 text-sm">
         See a mistake? <Link href={`/submit?slug=${exchange.slug}`} className="font-bold underline underline-offset-4">Send a correction</Link>. It is reviewed before anything changes.
       </p>
+      <ListedBadgeSection slug={exchange.slug} name={exchange.name} />
       {countryCode ? (
         <section className="mt-8" aria-label={`More barter exchanges in ${countryName(exchange.country)}`}>
           <h2 className="font-display text-2xl leading-tight">More barter exchanges in {countryName(exchange.country)}</h2>
