@@ -51,6 +51,12 @@ const addedRound2 = [
   "/state/tokyo",
 ];
 
+const addedRound4 = [
+  "/exchange/ozone-nz",
+  "/exchange/b2b-barter",
+  "/exchange/corporate-barter",
+];
+
 const addedRound3 = [
   "/exchange/garanti-barter",
   "/exchange/oneuptrade",
@@ -101,7 +107,7 @@ test("sitemap lists every exchange, state, and country from the catalog", async 
 
     assert.equal(urls.length, expected.size);
     assert.deepEqual(new Set(urls), expected);
-    for (const path of [...addedAfterPr8, ...addedRound2, ...addedRound3]) {
+    for (const path of [...addedAfterPr8, ...addedRound2, ...addedRound3, ...addedRound4]) {
       // Regions outside the U.S. have no /state/ page; they redirect to their country.
       if (path.startsWith("/state/") && !["illinois", "oklahoma", "arizona"].some((state) => path === `/state/${state}`)) {
         assert.equal(urls.includes(`${origin}${path}`), false, path);
