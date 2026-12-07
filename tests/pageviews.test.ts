@@ -119,7 +119,7 @@ test("beacon accepts only countable paths from same-origin browsers", () => {
   assert.equal(shouldAcceptBeacon(new Headers({ "user-agent": "Mozilla/5.0 Chrome/131" })), false);
   assert.equal(shouldAcceptBeacon(new Headers({ "user-agent": "HeadlessChrome/131", "accept-language": "en" })), false);
   assert.equal(shouldAcceptBeacon(new Headers({ "user-agent": "Mozilla/5.0", "accept-language": "en", "sec-fetch-site": "cross-site" })), false);
-  for (const ok of ["/", "/sponsor", "/submit", "/guide", "/privacy", "/exchange/itex", "/state/texas", "/country/gb"]) {
+  for (const ok of ["/", "/sponsor", "/submit", "/guide", "/privacy", "/badge", "/exchange/itex", "/state/texas", "/country/gb"]) {
     assert.equal(isCountablePath(ok), true, ok);
   }
   for (const bad of ["", "/api/pv", "/go/x", "/exchange/", "/exchange/a/b", "/exchange/UP", "//evil.com", "/random", 5, null, "/exchange/" + "a".repeat(200)]) {
