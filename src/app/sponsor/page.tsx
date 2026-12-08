@@ -4,6 +4,7 @@ import { SponsorForm } from "@/components/SponsorForm";
 import { getLiveStats } from "@/lib/stats";
 import { FEATURED_LISTING_CHECKOUT_URL, NEWSLETTER_SPONSOR_CHECKOUT_URL } from "@/lib/stripe-links";
 import { shareMetadata } from "@/lib/og";
+import { pageAlternates } from "@/lib/seo";
 
 const title = "Sponsor the directory";
 const description = "Featured state listing at $49 a month, or a newsletter slot at $25 a week. Pay on Stripe, or write with a question first.";
@@ -11,7 +12,7 @@ const description = "Featured state listing at $49 a month, or a newsletter slot
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/sponsor" },
+  alternates: pageAlternates("/sponsor"),
   ...shareMetadata({ title, description, url: "/sponsor" }),
 };
 
