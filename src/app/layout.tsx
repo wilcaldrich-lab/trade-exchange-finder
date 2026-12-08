@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible, Orbitron, Share_Tech_Mono } from "next/font/google";
+import { Atkinson_Hyperlegible, Cinzel, Orbitron, Share_Tech_Mono } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { FxBackground } from "@/components/FxBackground";
@@ -22,6 +22,12 @@ const display = Orbitron({
   variable: "--font-orbitron",
 });
 
+const regal = Cinzel({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-cinzel",
+});
+
 const mono = Share_Tech_Mono({
   subsets: ["latin"],
   weight: "400",
@@ -29,7 +35,7 @@ const mono = Share_Tech_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#05060a",
+  themeColor: "#040810",
   colorScheme: "dark",
 };
 
@@ -65,7 +71,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${regal.variable} ${mono.variable}`}>
       <body className="flex min-h-dvh flex-col antialiased">
         <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:border focus:border-cyan focus:bg-card focus:px-3 focus:py-2">
           Skip to content
