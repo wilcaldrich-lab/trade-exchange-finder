@@ -150,6 +150,8 @@ export function correctionChangesSlug(payload: Record<string, unknown>, exchange
 
 export async function reviewSubmission(id: number, action: "approve" | "reject"): Promise<{ status: string }> {
   const client = await getPool().connect();
+  // A dropped connection on a checked-out client also emits "error". Listen so it is not uncaught.
+  client.on("error", () => undefined);
   try {
     await client.query("BEGIN");
     const found = await client.query<Record<string, unknown>>(
