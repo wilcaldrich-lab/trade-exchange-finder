@@ -30,6 +30,10 @@ export async function GET(_request: Request, { params }: Params) {
       height: HEIGHT,
       headers: {
         "Cache-Control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000",
+        // Vercel can drop s-maxage from Cache-Control on function responses.
+        // CDN-Cache-Control is the header the CDN honors for those responses.
+        "CDN-Cache-Control": "public, s-maxage=604800, stale-while-revalidate=2592000",
+        "Vercel-CDN-Cache-Control": "public, s-maxage=604800, stale-while-revalidate=2592000",
       },
     },
   );

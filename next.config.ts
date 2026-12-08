@@ -24,8 +24,9 @@ const nextConfig: NextConfig = {
     "/badge-png/[theme]": ["./public/badge.svg", "./public/badge-light.svg"],
   },
   async rewrites() {
-    // PNG fallbacks for the badge. Generated from the SVG by /badge-png so no
-    // binary image has to be committed.
+    // PNG fallbacks for the badge. Generated from the SVG by /badge-png.
+    // The route also sends CDN-Cache-Control so Vercel keeps the week-long CDN cache
+    // instead of stripping s-maxage from a function response.
     return [
       { source: "/badge.png", destination: "/badge-png/dark" },
       { source: "/badge-dark.png", destination: "/badge-png/dark" },
