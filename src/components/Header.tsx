@@ -12,6 +12,9 @@ export function Header() {
           </span>
         </Link>
         <nav aria-label="Primary" className="flex w-full items-center justify-end gap-1 text-sm sm:w-auto">
+          <Link href="/countries" className="px-2.5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-muted hover:text-cyan">
+            Countries
+          </Link>
           <Link href="/guide" className="px-2.5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-muted hover:text-cyan">
             Guide
           </Link>
