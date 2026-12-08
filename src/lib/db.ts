@@ -53,12 +53,33 @@ export function poolConfig(connectionString: string, max: number): PoolConfig {
   return { connectionString, max };
 }
 
+/** Idle Neon connections can be closed by the server. Without a listener, pg emits that as an uncaught exception. */
+export function isConnectionLost(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const message = error instanceof Error ? error.message : "";
+  const code = "code" in error ? String((error as { code?: unknown }).code || "") : "";
+  return (
+    /connection terminated unexpectedly/i.test(message) ||
+    /connection terminated/i.test(message) ||
+    /server closed the connection unexpectedly/i.test(message) ||
+    code === "ECONNRESET" ||
+    code === "57P01" ||
+    code === "08006" ||
+    code === "08003"
+  );
+}
+
 export function getPool(): Pool {
   const url = databaseUrl();
   if (!url) throw new Error("DATABASE_URL or POSTGRES_URL is not set");
   const current = state();
   if (!current.pool) {
     current.pool = new Pool(poolConfig(url, 5));
+    current.pool.on("error", (error) => {
+      // Idle-client disconnects (Neon closing a pooled connection) arrive here.
+      // Swallow them so they do not crash the serverless function. The next query opens a new connection.
+      console.error(scrubSecrets(error instanceof Error ? error.message : String(error)));
+    });
     attachPool(current.pool);
   }
   return current.pool;
@@ -92,9 +113,20 @@ export async function migrate(connectionString = migrationUrl()): Promise<void> 
   }
 }
 
+function isReadQuery(text: string): boolean {
+  return /^\s*(select|with)\b/i.test(text);
+}
+
 export async function query<T = Record<string, unknown>>(text: string, params: unknown[] = []): Promise<T[]> {
-  const result = await getPool().query(text, params);
-  return result.rows as T[];
+  try {
+    const result = await getPool().query(text, params);
+    return result.rows as T[];
+  } catch (error) {
+    // Retry a read once. Writes are not retried, because the first attempt may already have committed.
+    if (!isConnectionLost(error) || !isReadQuery(text)) throw error;
+    const result = await getPool().query(text, params);
+    return result.rows as T[];
+  }
 }
 
 export async function migrateIfConfigured(): Promise<void> {
