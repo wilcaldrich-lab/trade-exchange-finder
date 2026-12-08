@@ -50,17 +50,17 @@ export type CountrySeo = {
 };
 
 /** A real figure only. fees_notes can say that no figure was found, so it does not count. */
-function hasFeeFigure(exchange: Exchange): boolean {
+export function hasFeeFigure(exchange: Exchange): boolean {
   return exchange.cash_fee_percent !== null || Boolean(exchange.monthly_dues || exchange.annual_dues || exchange.joining_fee);
 }
 
-function joinList(items: string[]): string {
+export function joinList(items: string[]): string {
   if (items.length <= 1) return items.join("");
   if (items.length === 2) return `${items[0]} and ${items[1]}`;
   return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
 }
 
-function listWithMore(names: string[], max: number): string {
+export function listWithMore(names: string[], max: number): string {
   if (names.length <= max) return joinList(names);
   const rest = names.length - max;
   // "Alamo Barter, and 40 more" reads badly; a single named item uses "and" with no comma.
