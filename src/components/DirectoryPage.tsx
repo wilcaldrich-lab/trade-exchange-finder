@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { after } from "next/server";
 import { headers } from "next/headers";
+import { RegionChips } from "@/components/RegionChips";
 import { ExchangeBrowser } from "@/components/ExchangeBrowser";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
@@ -10,6 +11,7 @@ import { getExchanges } from "@/lib/catalog";
 import { decorate } from "@/lib/directory";
 import { daysUntilTuesday, heroStats } from "@/lib/hero-stats";
 import { clientIpFromHeaders, rateLimit } from "@/lib/rate-limit";
+import { regionGroups } from "@/lib/regions";
 import { filtersActive, filterExchanges, parseFilters, type Filters } from "@/lib/search";
 import { logZeroResult } from "@/lib/search-log";
 import { absoluteUrl } from "@/lib/site";
@@ -42,7 +44,9 @@ export async function DirectoryPage({
   hero?: boolean;
 }) {
   const headerList = await headers();
-  const all = decorate(await getExchanges());
+  const catalog = await getExchanges();
+  const all = decorate(catalog);
+  const regions = showBrowse ? regionGroups(catalog) : [];
   let scoped = all.views;
   if (lockState) scoped = scoped.filter((exchange) => exchange.state_slug === lockState);
   if (lockCountry) scoped = scoped.filter((exchange) => exchange.country_slug === lockCountry);
@@ -133,6 +137,10 @@ export async function DirectoryPage({
               </li>
             ))}
           </ul>
+          <h2 className="mt-6 font-display text-2xl leading-tight">Browse by region</h2>
+          <div className="mt-3">
+            <RegionChips groups={regions} />
+          </div>
           <h2 className="mt-6 font-display text-2xl leading-tight">Browse by country</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {all.countries.map((country) => (
