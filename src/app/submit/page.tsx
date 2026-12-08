@@ -22,7 +22,7 @@ export default async function SubmitPage({ searchParams }: { searchParams: Searc
   const initialSlug = typeof params.slug === "string" ? params.slug : "";
   const exchanges = await getExchanges();
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-6">
+    <div className="vault-page mx-auto w-full max-w-2xl px-4 py-6">
       <CountView />
       <p className="kicker">Review queue</p>
       <h1 className="mt-2 font-display text-4xl leading-tight tracking-tight">Submit a listing</h1>

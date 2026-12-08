@@ -26,7 +26,7 @@ export function SponsorBar({ sponsor }: { sponsor: SponsorCopy }) {
   if (dismissed) return null;
 
   return (
-    <div className="border-b border-stamp/50 bg-[#140810] text-ink">
+    <div className="border-b border-stamp/50 bg-[#120a1f] text-ink">
       <div className="mx-auto flex min-h-[2.6rem] max-w-5xl items-center gap-3 px-4 py-2 text-sm">
         <span className="pill pill-featured shrink-0">Sponsored</span>
         <span className="bar-tag hidden shrink-0 sm:inline" aria-hidden="true">

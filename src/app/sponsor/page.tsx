@@ -35,7 +35,7 @@ export default async function SponsorPage({ searchParams }: { searchParams: Sear
   const paid = isPaidReturn(params.paid);
   const stats = await getLiveStats();
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-6">
+    <div className="vault-page mx-auto w-full max-w-3xl px-4 py-6">
       <CountView />
       {paid ? (
         <p className="terminal mb-6 px-4 py-3 text-sm leading-relaxed" role="status">
