@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <article className="mx-auto w-full max-w-2xl px-4 py-6">
+    <article className="vault-page mx-auto w-full max-w-2xl px-4 py-6">
       <CountView />
       <p className="kicker">Privacy</p>
       <h1 className="mt-2 font-display text-4xl leading-tight tracking-tight sm:text-5xl">Privacy policy</h1>

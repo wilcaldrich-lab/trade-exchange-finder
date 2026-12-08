@@ -108,7 +108,7 @@ export default async function ExchangePage({ params }: Params) {
   if (exchange.email) jsonLd.email = exchange.email;
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-4 py-6">
+    <article className="vault-page mx-auto w-full max-w-3xl px-4 py-6">
       <CountView />
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbs} />

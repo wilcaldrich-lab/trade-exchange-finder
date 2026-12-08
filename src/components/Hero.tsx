@@ -1,4 +1,5 @@
 import { DecryptText } from "@/components/DecryptText";
+import { VaultDoor } from "@/components/VaultDoor";
 import type { HeroStats } from "@/lib/hero-stats";
 
 type Segment = { t: string; hot?: boolean };
@@ -69,6 +70,7 @@ export function Hero({
   return (
     <section className="hero market-card" aria-labelledby="hero-title">
       <div className="hero-bar" aria-hidden="true" />
+      <div className="hero-glow" aria-hidden="true" />
       <div className="hero-grid">
         <div className="hero-copy min-w-0">
           <p className="hero-flag">
@@ -92,15 +94,18 @@ export function Hero({
             </a>
           </div>
         </div>
-        <div className="boot" aria-hidden="true">
-          <p className="boot-title">tef://trade-floor — boot log</p>
-          {lines.map((segments, index) => (
-            <BootLine key={index} index={index} segments={segments} />
-          ))}
-          <span className="boot-line boot-wait" style={{ ["--ch" as string]: 17, ["--i" as string]: lines.length }}>
-            &gt; AWAITING INPUT
-          </span>
+        <div className="hero-door" aria-hidden="true">
+          <VaultDoor />
         </div>
+      </div>
+      <div className="boot hero-ledger" aria-hidden="true">
+        <p className="boot-title">tef://trade-floor — boot log</p>
+        {lines.map((segments, index) => (
+          <BootLine key={index} index={index} segments={segments} />
+        ))}
+        <span className="boot-line boot-wait" style={{ ["--ch" as string]: 17, ["--i" as string]: lines.length }}>
+          &gt; AWAITING INPUT
+        </span>
       </div>
       <div className="stat-row">
         <Counter value={stats.exchanges} label="Exchanges" />

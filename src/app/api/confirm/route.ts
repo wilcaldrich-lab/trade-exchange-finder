@@ -12,7 +12,7 @@ function page(title: string, message: string, status: number, formToken?: string
   const form = formToken
     ? `<form method="post" action="/api/confirm" style="margin:1.5rem 0">
         <input type="hidden" name="token" value="${escapeHtml(formToken)}">
-        <button type="submit" style="height:3rem;border:1px solid #e7ffab;border-radius:2px;background:#b6ff3c;color:#071208;font-family:ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:0 1rem;cursor:pointer">Confirm email</button>
+        <button type="submit" style="height:3rem;border:1px solid #ffe9ae;border-radius:2px;background:#f4c95d;color:#1a1203;font-family:ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:0 1rem;cursor:pointer">Confirm email</button>
       </form>`
     : "";
   const html = `<!doctype html>
@@ -22,13 +22,13 @@ function page(title: string, message: string, status: number, formToken?: string
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${safeTitle}</title>
 </head>
-<body style="margin:0;background:#05060a;color:#e9f6ef;font-family:Georgia,serif;background-image:linear-gradient(rgba(57,240,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(57,240,255,.05) 1px,transparent 1px);background-size:40px 40px">
+<body style="margin:0;background:#040810;color:#e9f1f8;font-family:Georgia,serif;background-image:linear-gradient(rgba(57,240,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(57,240,255,.05) 1px,transparent 1px);background-size:40px 40px">
   <main style="max-width:36rem;margin:0 auto;padding:4rem 1rem">
-    <p style="letter-spacing:.16em;text-transform:uppercase;color:#39f0ff;font-size:.7rem;font-family:ui-monospace,monospace">[ Trade Exchange Finder ]</p>
+    <p style="letter-spacing:.16em;text-transform:uppercase;color:#5fd8e8;font-size:.7rem;font-family:ui-monospace,monospace">[ Trade Exchange Finder ]</p>
     <h1 style="font-size:2.4rem;line-height:1.15;margin:.5rem 0 0">${safeTitle}</h1>
-    <p style="color:#b7c6ce;line-height:1.5">${safeMessage}</p>
+    <p style="color:#b9c7d6;line-height:1.5">${safeMessage}</p>
     ${form}
-    <p><a href="${home}" style="color:#b6ff3c">Back to the directory</a></p>
+    <p><a href="${home}" style="color:#f4c95d">Back to the directory</a></p>
   </main>
 </body>
 </html>`;
