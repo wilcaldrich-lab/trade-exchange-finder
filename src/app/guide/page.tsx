@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default async function GuidePage() {
   const countries = decorate(await getExchanges()).countries;
   return (
-    <article className="mx-auto w-full max-w-2xl px-4 py-6">
+    <article className="vault-page mx-auto w-full max-w-2xl px-4 py-6">
       <CountView />
       <JsonLd
         data={{
