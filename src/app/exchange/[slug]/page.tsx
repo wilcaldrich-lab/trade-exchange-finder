@@ -7,47 +7,32 @@ import { JsonLd } from "@/components/JsonLd";
 import { ListedBadgeSection } from "@/components/ListedBadgeSection";
 import { NewsletterCta } from "@/components/NewsletterCta";
 import { getExchanges, resolveExchange } from "@/lib/catalog";
-import type { Exchange } from "@/lib/exchange";
 import { NOT_PUBLISHED, formatCashFee, formatCount, formatDate, published } from "@/lib/format";
 import { telHref } from "@/lib/phone";
 import { countryName, locationLine, stateLabel } from "@/lib/places";
 import { countryTerms } from "@/lib/country-seo";
 import { absoluteUrl } from "@/lib/site";
 import { isSafeHttpUrl, websiteLabel } from "@/lib/urls";
+import { exchangeSummary, exchangeTitle } from "@/lib/exchange-seo";
+import { OG_LOCALE, pageAlternates } from "@/lib/seo";
+import { countryTrail, regionForCountry, regionGroups } from "@/lib/regions";
 
 type Params = { params: Promise<{ slug: string }> };
-
-function summary(exchange: Exchange): string {
-  const text = exchange.description?.replace(/\s+/g, " ").trim();
-  if (text) return text.slice(0, 180);
-  const place = locationLine(exchange);
-  if (place !== NOT_PUBLISHED) return `${exchange.name} in ${place}. Business barter exchange listing.`;
-  return `${exchange.name}. Business barter exchange listing.`;
-}
-
-/** "Name: barter exchange in City, Country" so a search for the place can match the listing. */
-function pageTitle(exchange: Exchange): string {
-  const where = [exchange.city, exchange.country && exchange.country.toUpperCase() !== "US" ? countryName(exchange.country) : exchange.state_region]
-    .filter((part): part is string => Boolean(part))
-    .join(", ");
-  const full = where ? `${exchange.name}: barter exchange in ${where}` : exchange.name;
-  return full.length <= 62 ? full : where ? `${exchange.name}, ${exchange.city || where}` : exchange.name;
-}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const { exchange, redirectTo } = await resolveExchange(slug);
   if (redirectTo) permanentRedirect(redirectTo);
   if (!exchange) return { title: "Exchange not listed" };
-  const description = summary(exchange);
+  const description = exchangeSummary(exchange);
   const path = `/exchange/${exchange.slug}`;
   const image = `${path}/opengraph-image`;
-  const title = pageTitle(exchange);
+  const title = exchangeTitle(exchange);
   return {
     title,
     description,
-    alternates: { canonical: path },
-    openGraph: { type: "website", siteName: "Trade Exchange Finder", title, description, url: path, images: [image] },
+    alternates: pageAlternates(path),
+    openGraph: { type: "website", siteName: "Trade Exchange Finder", locale: OG_LOCALE, title, description, url: path, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
@@ -75,15 +60,20 @@ export default async function ExchangePage({ params }: Params) {
         .filter((other) => other.slug !== exchange.slug && other.country?.toLowerCase() === countryCode)
         .slice(0, 6)
     : [];
+  const groups = countryCode ? regionGroups(await getExchanges()) : [];
+  const trail = countryCode ? countryTrail(exchange.country, groups) : [];
+  const regionGroup = countryCode ? groups.find((group) => group.region.id === regionForCountry(exchange.country)?.id) || null : null;
+  const trailStart = 2 + trail.length;
   const breadcrumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Directory", item: absoluteUrl("/") },
+      ...trail.map((step, index) => ({ "@type": "ListItem", position: index + 2, name: step.name, item: absoluteUrl(step.path) })),
       ...(countryCode
-        ? [{ "@type": "ListItem", position: 2, name: `Barter exchanges in ${countryName(exchange.country)}`, item: absoluteUrl(`/country/${countryCode}`) }]
+        ? [{ "@type": "ListItem", position: trailStart, name: `Barter exchanges in ${countryName(exchange.country)}`, item: absoluteUrl(`/country/${countryCode}`) }]
         : []),
-      { "@type": "ListItem", position: countryCode ? 3 : 2, name: exchange.name, item: absoluteUrl(`/exchange/${exchange.slug}`) },
+      { "@type": "ListItem", position: countryCode ? trailStart + 1 : 2, name: exchange.name, item: absoluteUrl(`/exchange/${exchange.slug}`) },
     ],
   };
   const jsonLd: Record<string, unknown> = {
@@ -112,16 +102,22 @@ export default async function ExchangePage({ params }: Params) {
       <CountView />
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbs} />
-      <p className="kicker">
+      <nav aria-label="Breadcrumb" className="kicker">
         <Link href="/" className="hover:text-ink">Directory</Link>
-        {place !== NOT_PUBLISHED ? ` · ${place}` : ""}
-        {countryCode === "us" ? (
+        {trail.map((step) => (
+          <span key={step.path}>
+            {" · "}
+            <Link href={step.path} className="hover:text-ink">{step.name}</Link>
+          </span>
+        ))}
+        {countryCode ? (
           <>
             {" · "}
-            <Link href="/country/us" className="hover:text-ink">United States</Link>
+            <Link href={`/country/${countryCode}`} className="hover:text-ink">{countryName(exchange.country)}</Link>
           </>
         ) : null}
-      </p>
+        {place !== NOT_PUBLISHED ? ` · ${place}` : ""}
+      </nav>
       <h1 className="mt-2 break-words font-display text-3xl leading-tight tracking-tight sm:text-5xl">{exchange.name}</h1>
       {exchange.networks.length ? (
         <ul className="mt-3 flex flex-wrap gap-1">
@@ -216,6 +212,14 @@ export default async function ExchangePage({ params }: Params) {
             </Link>
             . Related terms: {countryTerms(exchange.country).join(" · ")}.
           </p>
+          {regionGroup?.indexable ? (
+            <p className="mt-2 text-sm">
+              <Link href={`/regions/${regionGroup.region.slug}`} className="font-bold underline underline-offset-4">
+                Compare barter exchanges across {regionGroup.region.name}
+              </Link>
+              {" "}({regionGroup.exchanges.length} listed in {regionGroup.countries.length} countries).
+            </p>
+          ) : null}
         </section>
       ) : null}
       <div className="mt-8">

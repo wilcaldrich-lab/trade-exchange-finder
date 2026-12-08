@@ -7,6 +7,8 @@ import { CountryContext } from "@/components/CountryContext";
 import { buildCountrySeo } from "@/lib/country-seo";
 import { countryGroups, decorate } from "@/lib/directory";
 import { shareMetadata } from "@/lib/og";
+import { countryTrail, regionForCountry, regionGroups } from "@/lib/regions";
+import { pageAlternates } from "@/lib/seo";
 
 type Params = { params: Promise<{ country: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -16,7 +18,12 @@ async function loadCountry(country: string) {
   const exchanges = countryGroups(all).get(code);
   if (!exchanges?.length) return null;
   const seo = buildCountrySeo(code, exchanges);
+  const groups = regionGroups(all);
+  const region = regionForCountry(code);
   return {
+    groups,
+    regionGroup: region ? groups.find((group) => group.region.id === region.id) || null : null,
+    trail: countryTrail(code, groups),
     slug: code,
     label: seo.label,
     seo,
@@ -35,7 +42,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: pageAlternates(path),
     ...shareMetadata({ title, description, url: path }),
   };
 }
@@ -56,7 +63,7 @@ export default async function CountryPage({ params, searchParams }: Params) {
         lockCountry={group.slug}
         newsletterSource={`country:${group.slug}`}
       />
-      <CountryContext seo={group.seo} slug={group.slug} otherCountries={group.others} />
+      <CountryContext seo={group.seo} slug={group.slug} otherCountries={group.others} regionGroup={group.regionGroup} groups={group.groups} trail={group.trail} />
     </>
   );
 }
