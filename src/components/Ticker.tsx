@@ -7,7 +7,7 @@ function Run({ items }: { items: string[] }) {
     <span className="ticker-run">
       {items.map((item, index) => (
         <span key={`${index}-${item}`}>
-          {index > 0 ? <span className="ticker-sep">{" ◆ "}</span> : null}
+          {index > 0 ? <span className="ticker-sep" aria-hidden="true" /> : null}
           {item}
         </span>
       ))}
@@ -31,7 +31,7 @@ export async function Ticker() {
   return (
     <div className="ticker" aria-hidden="true">
       <span className="ticker-badge">
-        <span className="live-dot" />
+        <span className="coin" />
         Live feed
       </span>
       <div className="ticker-track" style={{ animationDuration: `${seconds}s` }}>
