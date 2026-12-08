@@ -25,11 +25,11 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#05060a",
+          background: "#040810",
           backgroundImage:
-            "linear-gradient(rgba(57, 240, 255, 0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(57, 240, 255, 0.09) 1px, transparent 1px)",
+            "linear-gradient(rgba(95, 216, 232, 0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(95, 216, 232, 0.09) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
-          color: "#e9f6ef",
+          color: "#e9f1f8",
           padding: "72px",
         }}
       >
@@ -38,8 +38,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             style={{
               width: 64,
               height: 64,
-              border: "3px solid #b6ff3c",
-              color: "#b6ff3c",
+              border: "3px solid #f4c95d",
+              color: "#f4c95d",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -48,18 +48,18 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           >
             Bx
           </div>
-          <div style={{ display: "flex", fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: "#39f0ff" }}>
+          <div style={{ display: "flex", fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: "#5fd8e8" }}>
             Trade exchange finder
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ display: "flex", fontSize: 22, letterSpacing: 3, textTransform: "uppercase", color: "#ff3d9a" }}>
+          <div style={{ display: "flex", fontSize: 22, letterSpacing: 3, textTransform: "uppercase", color: "#c58bff" }}>
             [ Listing ]
           </div>
-          <div style={{ fontSize: titleSize, lineHeight: 1.05, maxWidth: 1000, color: "#e9f6ef" }}>{name}</div>
-          <div style={{ fontSize: 30, color: "#b7c6ce" }}>{line}</div>
+          <div style={{ fontSize: titleSize, lineHeight: 1.05, maxWidth: 1000, color: "#e9f1f8" }}>{name}</div>
+          <div style={{ fontSize: 30, color: "#b9c7d6" }}>{line}</div>
         </div>
-        <div style={{ fontSize: 26, color: "#b6ff3c" }}>barterexchanges.org</div>
+        <div style={{ fontSize: 26, color: "#f4c95d" }}>barterexchanges.org</div>
       </div>
     ),
     { ...size },

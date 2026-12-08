@@ -7,11 +7,11 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
         style={{
           margin: 0,
           minHeight: "100vh",
-          backgroundColor: "#05060a",
+          backgroundColor: "#040810",
           backgroundImage:
-            "linear-gradient(rgba(57, 240, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(57, 240, 255, 0.05) 1px, transparent 1px)",
+            "linear-gradient(rgba(95, 216, 232, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(95, 216, 232, 0.05) 1px, transparent 1px)",
           backgroundSize: "40px 40px",
-          color: "#e9f6ef",
+          color: "#e9f1f8",
           fontFamily: '"Avenir Next", "Segoe UI", sans-serif',
         }}
       >
@@ -19,7 +19,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
           <p
             style={{
               margin: 0,
-              color: "#ff3d9a",
+              color: "#c58bff",
               fontFamily: "ui-monospace, monospace",
               fontSize: "0.7rem",
               letterSpacing: "0.16em",
@@ -29,22 +29,22 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
             [ System ]
           </p>
           <h1 style={{ fontSize: "2.5rem", lineHeight: 1.15, margin: "0.5rem 0 0" }}>Something went wrong</h1>
-          <p style={{ marginTop: "0.75rem", color: "#b7c6ce" }}>The page did not finish loading. Try it again.</p>
+          <p style={{ marginTop: "0.75rem", color: "#b9c7d6" }}>The page did not finish loading. Try it again.</p>
           <button
             type="button"
             onClick={reset}
             style={{
               marginTop: "1.5rem",
               height: "3rem",
-              border: "1px solid #e7ffab",
+              border: "1px solid #ffe9ae",
               borderRadius: "2px",
-              background: "#b6ff3c",
-              color: "#071208",
+              background: "#f4c95d",
+              color: "#1a1203",
               fontFamily: "ui-monospace, monospace",
               letterSpacing: "0.12em",
               textTransform: "uppercase",
               padding: "0 1rem",
-              boxShadow: "0 0 16px rgba(182, 255, 60, 0.38)",
+              boxShadow: "0 0 16px rgba(244, 201, 93, 0.38)",
             }}
           >
             Try again
