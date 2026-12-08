@@ -63,18 +63,36 @@ function joinList(items: string[]): string {
 function listWithMore(names: string[], max: number): string {
   if (names.length <= max) return joinList(names);
   const rest = names.length - max;
+  // "Alamo Barter, and 40 more" reads badly; a single named item uses "and" with no comma.
+  if (max === 1) return `${names[0]} and ${rest} more`;
   return `${names.slice(0, max).join(", ")}, and ${rest} more`;
+}
+
+/** Google truncates meta descriptions around 155–160 characters. Stay at or under 155 and never cut mid-sentence. */
+const META_DESCRIPTION_MAX = 155;
+
+/**
+ * Country meta description. Drops the old "Unpublished fees stay marked Not published."
+ * clause, then names fewer exchanges (3, then 2, then 1, then none) until the whole
+ * sentence fits. No ellipsis.
+ */
+function countryMetaDescription(count: number, label: string, names: string[]): string {
+  const noun = count === 1 ? "exchange" : "exchanges";
+  const head = `${count} business barter and trade ${noun} in ${label}`;
+  const tail = " Compare cities, networks, and published fees.";
+  for (let n = Math.min(3, names.length); n >= 1; n--) {
+    const candidate = `${head}, including ${listWithMore(names, n)}.${tail}`;
+    if (candidate.length <= META_DESCRIPTION_MAX) return candidate;
+  }
+  const fallback = `${head}.${tail}`;
+  if (fallback.length <= META_DESCRIPTION_MAX) return fallback;
+  // Extremely long country label: keep a complete shorter sentence.
+  return `${count} business barter and trade ${noun} in ${label}.`;
 }
 
 export function newestCheck(list: Pick<Exchange, "last_checked">[]): string | null {
   const dates = list.map((exchange) => exchange.last_checked).filter((date): date is string => Boolean(date));
   return dates.length ? dates.sort()[dates.length - 1] : null;
-}
-
-function cutAtWord(text: string, max: number): string {
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max - 1);
-  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:\s]+$/, "")}…`;
 }
 
 /** Everything on a country page that is worded from the catalog, so it only says what the data says. */
@@ -93,10 +111,7 @@ export function buildCountrySeo(code: string, exchanges: Exchange[]): CountrySeo
   const terms = countryTerms(code);
 
   const title = `Barter & trade exchanges in ${label}`;
-  const description = cutAtWord(
-    `${count} business barter and trade ${noun} in ${label}, including ${listWithMore(names, 3)}. Compare cities, networks, and published fees. Unpublished fees stay marked Not published.`,
-    158,
-  );
+  const description = countryMetaDescription(count, label, names);
   const lede = `${count} listed ${count === 1 ? "business barter exchange" : "business barter and trade exchanges"} in ${label}. Compare where each one is based, which networks it names, and the fees it has published.`;
 
   const intro: string[] = [];

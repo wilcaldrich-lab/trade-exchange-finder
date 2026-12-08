@@ -11,8 +11,11 @@ test("every listed country gets a keyworded title, a short description, and data
   for (const [code, list] of groups) {
     const seo = buildCountrySeo(code, list);
     assert.match(seo.title, new RegExp(`^Barter & trade exchanges in ${seo.label}$`));
-    assert.ok(seo.description.length <= 160, `${code} description is ${seo.description.length} chars`);
+    assert.ok(seo.description.length <= 155, `${code} description is ${seo.description.length} chars`);
     assert.ok(seo.description.includes(String(list.length)));
+    assert.doesNotMatch(seo.description, /…/);
+    assert.doesNotMatch(seo.description, /Unpublished fees/);
+    assert.match(seo.description, /Compare cities, networks, and published fees\.$/);
     assert.ok(seo.faq.length >= 3);
     assert.ok(seo.terms.length >= 3);
     for (const item of seo.faq) assert.ok(item.q.endsWith("?") && item.a.length > 20);

@@ -95,6 +95,9 @@ test("PNG fallbacks are rewritten to the badge PNG route", async () => {
   const route = readFileSync("src/app/badge-png/[theme]/route.tsx", "utf8");
   assert.match(route, /badge-light\.svg/);
   assert.match(route, /max-age=86400/);
+  assert.match(route, /s-maxage=604800/);
+  assert.match(route, /CDN-Cache-Control/);
+  assert.match(route, /Vercel-CDN-Cache-Control/);
 });
 
 test("exchange pages include the badge section, and JSON-LD and the view beacon stay", () => {
