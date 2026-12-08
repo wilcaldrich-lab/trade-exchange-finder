@@ -4,6 +4,7 @@ import { SubmitForm } from "@/components/SubmitForm";
 import { getExchanges } from "@/lib/catalog";
 import { knownNetwork } from "@/lib/exchange";
 import { shareMetadata } from "@/lib/og";
+import { pageAlternates } from "@/lib/seo";
 
 const title = "Submit a listing or correction";
 const description = "Send a new business barter exchange or a correction. It stays in review until it is approved.";
@@ -11,7 +12,7 @@ const description = "Send a new business barter exchange or a correction. It sta
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/submit" },
+  alternates: pageAlternates("/submit"),
   ...shareMetadata({ title, description, url: "/submit" }),
 };
 
