@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { SectorHead } from "@/components/SectorHead";
+import { RegionChips } from "@/components/RegionChips";
 import type { PlaceLink } from "@/lib/directory";
+import type { RegionGroup, TrailStep } from "@/lib/regions";
 import type { CountrySeo } from "@/lib/country-seo";
 import { absoluteUrl } from "@/lib/site";
 
@@ -9,18 +11,28 @@ export function CountryContext({
   seo,
   slug,
   otherCountries,
+  regionGroup,
+  groups,
+  trail,
 }: {
   seo: CountrySeo;
   slug: string;
   otherCountries: PlaceLink[];
+  regionGroup: RegionGroup | null;
+  groups: RegionGroup[];
+  trail: TrailStep[];
 }) {
+  const siblingSlugs = new Set((regionGroup?.countries || []).map((country) => country.slug));
+  const siblings = otherCountries.filter((country) => siblingSlugs.has(country.slug));
+  const rest = otherCountries.filter((country) => !siblingSlugs.has(country.slug));
   const path = `/country/${slug}`;
   const breadcrumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Directory", item: absoluteUrl("/") },
-      { "@type": "ListItem", position: 2, name: `Barter exchanges in ${seo.label}`, item: absoluteUrl(path) },
+      ...trail.map((step, index) => ({ "@type": "ListItem", position: index + 2, name: step.name, item: absoluteUrl(step.path) })),
+      { "@type": "ListItem", position: trail.length + 2, name: `Barter exchanges in ${seo.label}`, item: absoluteUrl(path) },
     ],
   };
   const faqLd = {
@@ -59,9 +71,46 @@ export function CountryContext({
         ))}
       </dl>
 
-      <h2 className="mt-8 font-display text-2xl leading-tight">Barter exchanges in other countries</h2>
+      {regionGroup ? (
+        <>
+          <h2 className="mt-8 font-display text-2xl leading-tight">
+            {seo.label} in {regionGroup.region.name}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-muted">
+            {regionGroup.indexable ? (
+              <>
+                {seo.label} is grouped under{" "}
+                <Link href={`/regions/${regionGroup.region.slug}`} className="font-bold underline underline-offset-4">
+                  {regionGroup.region.name}
+                </Link>
+                , which lists {regionGroup.exchanges.length} {regionGroup.exchanges.length === 1 ? "exchange" : "exchanges"} in {regionGroup.countries.length} countries.
+              </>
+            ) : (
+              <>
+                {seo.label} is grouped under {regionGroup.region.name}. {regionGroup.region.scope}
+              </>
+            )}
+          </p>
+          {siblings.length ? (
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {siblings.map((country) => (
+                <li key={country.slug}>
+                  <Link href={`/country/${country.slug}`} className="chip">
+                    {country.label}
+                    <span className="font-mono text-cyan">{country.count}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </>
+      ) : null}
+
+      <h2 className="mt-8 font-display text-2xl leading-tight">
+        {siblings.length ? "Barter exchanges in other regions" : "Barter exchanges in other countries"}
+      </h2>
       <ul className="mt-3 flex flex-wrap gap-2">
-        {otherCountries.map((country) => (
+        {(siblings.length ? rest : otherCountries).map((country) => (
           <li key={country.slug}>
             <Link href={`/country/${country.slug}`} className="chip">
               {country.label}
@@ -70,6 +119,9 @@ export function CountryContext({
           </li>
         ))}
       </ul>
+      <div className="mt-3">
+        <RegionChips groups={groups} currentSlug={regionGroup?.region.slug || null} />
+      </div>
       <p className="mt-4 text-sm">
         Know an exchange in {seo.label} that is not listed?{" "}
         <Link href="/submit" className="font-bold underline underline-offset-4">Submit a listing</Link>.

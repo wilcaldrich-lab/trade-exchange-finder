@@ -131,9 +131,26 @@ export function stateLabel(state: string | null | undefined, country: string | n
   return stateName(state, country) || NOT_PUBLISHED;
 }
 
+let regionNames: Intl.DisplayNames | null | undefined;
+
+/** English name for any ISO country code, so a new country is never shown as a bare code. */
+function isoCountryName(code: string): string | null {
+  if (!/^[A-Z]{2}$/.test(code)) return null;
+  if (regionNames === undefined) {
+    try {
+      regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+    } catch {
+      regionNames = null;
+    }
+  }
+  const name = regionNames?.of(code);
+  return name && name !== code && name !== "Unknown Region" ? name : null;
+}
+
 export function countryName(code: string | null | undefined): string {
   if (!code) return NOT_PUBLISHED;
-  return COUNTRY_NAMES[code.toUpperCase()] || code.toUpperCase();
+  const upper = code.toUpperCase();
+  return COUNTRY_NAMES[upper] || isoCountryName(upper) || upper;
 }
 
 export function locationLine(input: {

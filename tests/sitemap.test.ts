@@ -4,6 +4,7 @@ import test from "node:test";
 import sitemap from "../src/app/sitemap";
 import { loadSeedExchanges } from "../src/lib/catalog";
 import { countryGroups, stateGroups } from "../src/lib/directory";
+import { regionGroups } from "../src/lib/regions";
 import { siteUrl } from "../src/lib/site";
 
 const addedAfterPr8 = [
@@ -95,6 +96,7 @@ test("sitemap lists every exchange, state, and country from the catalog", async 
     const expected = new Set<string>([
       `${origin}/`,
       `${origin}/guide`,
+      `${origin}/countries`,
       `${origin}/submit`,
       `${origin}/sponsor`,
       `${origin}/privacy`,
@@ -105,6 +107,14 @@ test("sitemap lists every exchange, state, and country from the catalog", async 
       if (group.country === "US") expected.add(`${origin}/state/${slug}`);
     }
     for (const slug of countryGroups(exchanges).keys()) expected.add(`${origin}/country/${slug}`);
+    // Region hubs only when they compare two or more listed countries. The rest are noindex.
+    const hubs = regionGroups(exchanges);
+    for (const group of hubs) {
+      const url = `${origin}/regions/${group.region.slug}`;
+      if (group.indexable) expected.add(url);
+      else assert.equal(urls.includes(url), false, url);
+    }
+    assert.ok(hubs.some((group) => group.indexable), "at least one region hub is in the sitemap");
 
     assert.equal(urls.length, expected.size);
     assert.deepEqual(new Set(urls), expected);

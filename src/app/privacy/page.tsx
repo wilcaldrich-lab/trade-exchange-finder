@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CountView } from "@/components/CountView";
 import { shareMetadata } from "@/lib/og";
+import { pageAlternates } from "@/lib/seo";
 
 const title = "Privacy policy";
 const description =
@@ -10,7 +11,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/privacy" },
+  alternates: pageAlternates("/privacy"),
   ...shareMetadata({ title, description, url: "/privacy" }),
 };
 

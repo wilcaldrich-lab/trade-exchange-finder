@@ -1,3 +1,5 @@
+import { OG_LOCALE } from "@/lib/seo";
+
 /**
  * Default share image. A page that sets its own `openGraph` replaces the root one,
  * which drops the image, so pages without their own image spread these in.
@@ -16,6 +18,7 @@ export function shareMetadata(input: { title: string; description: string; url: 
     openGraph: {
       type: "website" as const,
       siteName: "Trade Exchange Finder",
+      locale: OG_LOCALE,
       title: input.title, description: input.description, url: input.url, images: defaultOgImages },
     twitter: {
       card: "summary_large_image" as const,

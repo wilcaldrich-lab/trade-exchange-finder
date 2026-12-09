@@ -6,17 +6,20 @@ import { getExchanges } from "@/lib/catalog";
 import { countryGroups } from "@/lib/directory";
 import { shareMetadata } from "@/lib/og";
 import { siteUrl } from "@/lib/site";
+import { fitDescription, pageAlternates } from "@/lib/seo";
 
 const homeTitle = "Trade Exchange Finder: compare business barter exchanges worldwide";
 
 export async function generateMetadata(): Promise<Metadata> {
   const exchanges = await getExchanges();
   const countries = countryGroups(exchanges).size;
-  const description = `Compare ${exchanges.length} business barter and trade exchanges in ${countries} countries, including the US, UK, Canada, Australia, Italy, and Brazil. Search by name, city, or country, and see which fees are published.`;
+  const description = fitDescription(
+    `Compare ${exchanges.length} business barter and trade exchanges in ${countries} countries, including the US, UK, Canada, Australia, and Italy. See which fees are published.`,
+  );
   return {
     title: { absolute: homeTitle },
     description,
-    alternates: { canonical: "/" },
+    alternates: pageAlternates("/"),
     ...shareMetadata({ title: homeTitle, description, url: "/" }),
   };
 }

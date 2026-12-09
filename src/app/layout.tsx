@@ -51,6 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Trade Exchange Finder",
+    locale: "en_US",
     title: "Trade Exchange Finder",
     description: "Compare business barter exchanges. Unpublished figures stay blank.",
   },

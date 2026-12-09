@@ -6,15 +6,16 @@ import { absoluteUrl } from "@/lib/site";
 import { shareMetadata } from "@/lib/og";
 import { getExchanges } from "@/lib/catalog";
 import { decorate } from "@/lib/directory";
+import { pageAlternates } from "@/lib/seo";
 
 const title = "How business barter works";
 const description =
-  "A plain explanation of business barter and trade exchanges worldwide: trade credits, published fees, IRTA, NATE, other names for barter, and what to ask before joining.";
+  "How business barter and trade exchanges work worldwide: trade credits, published fees, IRTA, NATE, other names for barter, and what to ask before joining.";
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/guide" },
+  alternates: pageAlternates("/guide"),
   ...shareMetadata({ title, description, url: "/guide" }),
 };
 

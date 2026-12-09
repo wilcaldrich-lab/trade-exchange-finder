@@ -10,15 +10,16 @@ import {
   badgeSnippetMultiline,
 } from "@/lib/badge";
 import { shareMetadata } from "@/lib/og";
+import { pageAlternates } from "@/lib/seo";
 
 const title = "Listed on Trade Exchange Finder badge";
 const description =
-  "Free “Listed on Trade Exchange Finder” badge for barter and trade exchanges in our directory. Copy the embed code to show it on your website, with a link to your listing.";
+  "A free “Listed on Trade Exchange Finder” badge for listed barter exchanges. Copy the embed code to show it on your site, with a link to your listing.";
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/badge" },
+  alternates: pageAlternates("/badge"),
   ...shareMetadata({ title, description, url: "/badge" }),
 };
 
