@@ -2231,3 +2231,93 @@ footer .kicker {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Bitcoin support bar: a slim strip at the very top of every page.
+   ========================================================================== */
+
+.btc-bar {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid rgba(244, 201, 93, 0.45);
+  background: linear-gradient(90deg, #0b0a12 0%, #16110a 50%, #0b0a12 100%);
+  color: var(--ink);
+}
+
+.btc-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem 0.75rem;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.btc-label {
+  font-family: var(--font-regal);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold-hi);
+  text-align: center;
+}
+
+.btc-address {
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--font-share-tech), ui-monospace, monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  text-align: center;
+}
+
+.btc-address:hover,
+.btc-address:focus-visible {
+  color: var(--gold-hi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btc-copy {
+  flex: none;
+  min-height: 1.75rem;
+  padding: 0.15rem 0.7rem;
+  border: 1px solid var(--gold-lo);
+  background: rgba(244, 201, 93, 0.08);
+  color: var(--gold-hi);
+  font-family: var(--font-share-tech), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btc-copy:hover,
+.btc-copy:focus-visible {
+  border-color: var(--gold);
+  background: rgba(244, 201, 93, 0.18);
+}
+
+@media (max-width: 639px) {
+  .btc-inner {
+    padding: 0.35rem 0.75rem;
+    gap: 0.25rem 0.6rem;
+  }
+
+  .btc-label {
+    flex-basis: 100%;
+    font-size: 0.72rem;
+  }
+
+  .btc-address {
+    flex: 1 1 12rem;
+    font-size: 0.78rem;
+  }
+}

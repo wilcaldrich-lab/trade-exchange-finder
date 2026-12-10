@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Cinzel, Orbitron, Share_Tech_Mono } from "next/font/google";
 import "./globals.css";
+import { BitcoinBar } from "@/components/BitcoinBar";
 import { Footer } from "@/components/Footer";
 import { FxBackground } from "@/components/FxBackground";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
@@ -78,6 +79,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Skip to content
         </a>
         <FxBackground />
+        <BitcoinBar />
         <SponsorBar sponsor={bar} />
         <Header />
         <Ticker />
