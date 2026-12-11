@@ -101,8 +101,8 @@ test("typing in search on the same page is not a new pageview, but is still huma
 
 test("sponsor /go clicks skip bots", () => {
   const source = readFileSync("src/app/go/[sponsor]/route.ts", "utf8");
-  assert.equal((source.match(/if \(humanClick\(request\)\) await logSponsorClick/g) || []).length, 2);
-  assert.doesNotMatch(source.replace(/if \(humanClick\(request\)\) await logSponsorClick/g, ""), /logSponsorClick\(slug/);
+  assert.equal((source.match(/if \(shouldLogSponsorClick\(request\)\) await logSponsorClick/g) || []).length, 2);
+  assert.doesNotMatch(source.replace(/if \(shouldLogSponsorClick\(request\)\) await logSponsorClick/g, ""), /logSponsorClick\(slug/);
 });
 
 test("pageviews are counted from the browser beacon, not from the server render", () => {
