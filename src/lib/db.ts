@@ -69,6 +69,16 @@ export function isConnectionLost(error: unknown): boolean {
   );
 }
 
+/**
+ * Logs an error emitted by the pool. A lost idle connection is expected when Neon closes it,
+ * so it is a warning. Anything else from the pool is logged as an error.
+ */
+export function logPoolError(error: unknown, warn = console.warn, fail = console.error): void {
+  const message = scrubSecrets(error instanceof Error ? error.message : String(error));
+  if (isConnectionLost(error)) warn(message);
+  else fail(message);
+}
+
 export function getPool(): Pool {
   const url = databaseUrl();
   if (!url) throw new Error("DATABASE_URL or POSTGRES_URL is not set");
@@ -78,7 +88,7 @@ export function getPool(): Pool {
     current.pool.on("error", (error) => {
       // Idle-client disconnects (Neon closing a pooled connection) arrive here.
       // Swallow them so they do not crash the serverless function. The next query opens a new connection.
-      console.error(scrubSecrets(error instanceof Error ? error.message : String(error)));
+      logPoolError(error);
     });
     attachPool(current.pool);
   }
