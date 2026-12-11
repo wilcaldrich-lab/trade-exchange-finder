@@ -6,13 +6,13 @@ import { BITCOIN_ADDRESS, BITCOIN_URI } from "../src/lib/bitcoin";
 const read = (path: string) => readFileSync(path, "utf8");
 
 test("the Bitcoin address is exactly the one William gave", () => {
-  assert.equal(BITCOIN_ADDRESS, "bc1qt558ajmrg2nuh6cc5q79fwuwazl3ltqq63n0x9");
-  assert.equal(BITCOIN_URI, "bitcoin:bc1qt558ajmrg2nuh6cc5q79fwuwazl3ltqq63n0x9");
+  assert.equal(BITCOIN_ADDRESS, "bc1q2uxeang4rxy7wlgdntd0lhxsn7dqmafhwwtp2q");
+  assert.equal(BITCOIN_URI, "bitcoin:bc1q2uxeang4rxy7wlgdntd0lhxsn7dqmafhwwtp2q");
 });
 
 test("the address lives in one constant and is not repeated elsewhere in src", () => {
   const files = ["src/components/BitcoinBar.tsx", "src/components/BitcoinCopyButton.tsx", "src/app/layout.tsx"];
-  for (const file of files) assert.doesNotMatch(read(file), /bc1qt558ajmrg2nuh6cc5q79fwuwazl3ltqq63n0x9/, file);
+  for (const file of files) assert.doesNotMatch(read(file), /bc1q2uxeang4rxy7wlgdntd0lhxsn7dqmafhwwtp2q/, file);
 });
 
 test("the bar is in the root layout, above the sponsor bar and the header", () => {
