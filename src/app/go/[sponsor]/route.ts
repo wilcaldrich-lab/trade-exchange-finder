@@ -3,7 +3,7 @@ import { logError } from "@/lib/db";
 import { HOUSE_SPONSOR_SLUG, siteUrl } from "@/lib/site";
 import { getSponsorBySlug, logSponsorClick } from "@/lib/sponsors";
 import { cleanReferrer, safeRedirectTarget } from "@/lib/urls";
-import { isLikelyBot } from "@/lib/bots";
+import { shouldLogSponsorClick } from "@/lib/go-clicks";
 
 type Params = { params: Promise<{ sponsor: string }> };
 
@@ -25,21 +25,13 @@ function appOrigin(request: Request): string {
   return `${proto}://${host}`;
 }
 
-/** Crawlers and link checkers follow /go links too. Only log clicks that look like a person. */
-function humanClick(request: Request): boolean {
-  return !isLikelyBot({
-    userAgent: request.headers.get("user-agent") || "",
-    acceptLanguage: request.headers.get("accept-language"),
-  });
-}
-
 export async function GET(request: Request, { params }: Params) {
   const { sponsor } = await params;
   const slug = sponsor.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 80);
   const origin = appOrigin(request);
   try {
     if (slug === HOUSE_SPONSOR_SLUG) {
-      if (humanClick(request)) await logSponsorClick(slug, cleanReferrer(request.headers.get("referer")));
+      if (shouldLogSponsorClick(request)) await logSponsorClick(slug, cleanReferrer(request.headers.get("referer")));
       const response = NextResponse.redirect(new URL("/sponsor", origin), 302);
       response.headers.set("Cache-Control", "no-store");
       return response;
@@ -51,7 +43,7 @@ export async function GET(request: Request, { params }: Params) {
       await logError(new Error(`Unsafe sponsor URL for ${slug}`), `/go/${slug}`);
       return new NextResponse("Sponsor link is unavailable", { status: 404 });
     }
-    if (humanClick(request)) await logSponsorClick(slug, cleanReferrer(request.headers.get("referer")));
+    if (shouldLogSponsorClick(request)) await logSponsorClick(slug, cleanReferrer(request.headers.get("referer")));
     const response = NextResponse.redirect(target, 302);
     response.headers.set("Cache-Control", "no-store");
     return response;
