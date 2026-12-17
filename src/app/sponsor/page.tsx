@@ -9,6 +9,19 @@ import { pageAlternates } from "@/lib/seo";
 const title = "Sponsor the directory";
 const description = "Featured state listing at $49 a month, or a newsletter slot at $25 a week. Pay on Stripe, or write with a question first.";
 
+/** Public contact address, the same one the privacy page lists. */
+const CONTACT_EMAIL = "hello@barterexchanges.org";
+
+/**
+ * Show the subscriber count only once it helps a buyer. A count of one or a
+ * handful reads as "nobody reads this" next to a paid newsletter slot.
+ */
+export const SUBSCRIBER_STAT_MINIMUM = 25;
+
+export function showSubscriberStat(subscribers: number): boolean {
+  return subscribers >= SUBSCRIBER_STAT_MINIMUM;
+}
+
 export const metadata: Metadata = {
   title,
   description,
@@ -35,6 +48,7 @@ export default async function SponsorPage({ searchParams }: { searchParams: Sear
   const params = await searchParams;
   const paid = isPaidReturn(params.paid);
   const stats = await getLiveStats();
+  const showSubscribers = stats ? showSubscriberStat(stats.subscribers) : false;
   return (
     <div className="vault-page mx-auto w-full max-w-3xl px-4 py-6">
       <CountView />
@@ -51,9 +65,9 @@ export default async function SponsorPage({ searchParams }: { searchParams: Sear
 
       <section className="mt-6" aria-label="Live directory stats">
         {stats ? (
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className={`grid gap-3 ${showSubscribers ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
             <Stat label="Listings in the database" value={stats.exchanges} />
-            <Stat label="Email subscribers" value={stats.subscribers} />
+            {showSubscribers ? <Stat label="Email subscribers" value={stats.subscribers} /> : null}
             <Stat label="Pageviews, last 30 days" value={stats.pageviews30d} />
           </div>
         ) : (
@@ -70,8 +84,13 @@ export default async function SponsorPage({ searchParams }: { searchParams: Sear
           <h2 className="font-display text-2xl leading-tight">Featured state listing</h2>
           <p className="mt-2 font-mono text-4xl text-pine">$49<span className="text-lg text-muted">/month</span></p>
           <p className="mt-2 text-sm leading-relaxed">
-            Your exchange at the top of one state page, linked through a counted click.
+            Your exchange at the top of one state or country page, linked through a counted click.
           </p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted">
+            <li>You pick the state or country page after you pay.</li>
+            <li>Setup within one business day of payment.</li>
+            <li>Monthly subscription. Cancel anytime, no contract.</li>
+          </ul>
           <div className="mt-4 sm:mt-auto sm:pt-4">
             <a href={FEATURED_LISTING_CHECKOUT_URL} rel="noopener" className="flex h-12 items-center justify-center bg-pine px-4 text-xs">
               Start for $49/mo
@@ -85,6 +104,10 @@ export default async function SponsorPage({ searchParams }: { searchParams: Sear
           <p className="mt-2 text-sm leading-relaxed">
             One “Sponsored by” line in the weekly note of five exchanges.
           </p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted">
+            <li>You pick the newsletter week after you pay.</li>
+            <li>Weekly subscription. Cancel anytime, no contract.</li>
+          </ul>
           <div className="mt-4 sm:mt-auto sm:pt-4">
             <a href={NEWSLETTER_SPONSOR_CHECKOUT_URL} rel="noopener" className="flex h-12 items-center justify-center bg-pine px-4 text-xs">
               Start for $25/week
@@ -94,6 +117,10 @@ export default async function SponsorPage({ searchParams }: { searchParams: Sear
       </section>
       <p className="mt-3 text-sm leading-relaxed text-muted">
         After you pay, William will email within one business day to set up the placement (which state or country page, or which newsletter week). Cancel anytime from the link in your Stripe receipt.
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-muted">
+        Payments are handled securely by Stripe. Questions? Email{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} className="text-pine underline underline-offset-4">{CONTACT_EMAIL}</a>.
       </p>
 
       <section className="mt-8 max-w-xl">
