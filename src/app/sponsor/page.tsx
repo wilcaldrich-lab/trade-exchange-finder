@@ -119,7 +119,7 @@ export default async function SponsorPage({ searchParams }: { searchParams: Sear
         After you pay, William will email within one business day to set up the placement (which state or country page, or which newsletter week). Cancel anytime from the link in your Stripe receipt.
       </p>
       <p className="mt-2 text-sm leading-relaxed text-muted">
-        Payment is handled by Stripe. The Stripe checkout page and your receipt show the name of the Stripe account that runs this directory, which may differ from Trade Exchange Finder. Questions? Email{" "}
+        Payments are handled securely by Stripe. Questions? Email{" "}
         <a href={`mailto:${CONTACT_EMAIL}`} className="text-pine underline underline-offset-4">{CONTACT_EMAIL}</a>.
       </p>
 

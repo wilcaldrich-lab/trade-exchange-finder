@@ -8,8 +8,8 @@ function source(path: string): string {
 }
 
 test("sponsor checkout URLs live in one constants file", () => {
-  assert.equal(FEATURED_LISTING_CHECKOUT_URL, "https://buy.stripe.com/9B65kE9VqdxpbNd6mt6EU00");
-  assert.equal(NEWSLETTER_SPONSOR_CHECKOUT_URL, "https://buy.stripe.com/bJeeVe6Je64X3gH7qx6EU01");
+  assert.equal(FEATURED_LISTING_CHECKOUT_URL, "https://buy.stripe.com/bJe28s3vE8ke6m408l8Ra00");
+  assert.equal(NEWSLETTER_SPONSOR_CHECKOUT_URL, "https://buy.stripe.com/7sY7sM1nwdEydOw3kx8Ra01");
   const links = source("src/lib/stripe-links.ts");
   assert.equal(links.match(/https:\/\/buy\.stripe\.com\//g)?.length, 2);
 });
