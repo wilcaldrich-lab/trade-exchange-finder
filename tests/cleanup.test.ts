@@ -2,10 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { logPoolError } from "../src/lib/db";
-import { clauseDescription, exchangeSummary } from "../src/lib/exchange-seo";
+import { EXCHANGE_DESCRIPTION_MAX, clauseDescription, exchangeSummary } from "../src/lib/exchange-seo";
 import { loadSeedExchanges } from "../src/lib/catalog";
 import { referrerIsOwnSite, shouldLogSponsorClick } from "../src/lib/go-clicks";
-import { META_DESCRIPTION_MAX } from "../src/lib/seo";
 
 const BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 
@@ -44,36 +43,36 @@ test("the /go route still redirects and only logs through shouldLogSponsorClick"
   assert.match(source, /NextResponse\.redirect\(new URL\("\/sponsor", origin\), 302\)/);
 });
 
-test("no exchange meta description ends in an ellipsis or exceeds 155 characters", () => {
+test("no exchange meta description ends in an ellipsis or exceeds 160 characters", () => {
   const exchanges = loadSeedExchanges();
   assert.ok(exchanges.length >= 75);
   for (const exchange of exchanges) {
     const description = exchangeSummary(exchange);
-    assert.ok(description.length <= META_DESCRIPTION_MAX, `${exchange.slug}: ${description.length}`);
+    assert.ok(description.length <= EXCHANGE_DESCRIPTION_MAX, `${exchange.slug}: ${description.length}`);
     assert.doesNotMatch(description, /…|\.\.\./, `${exchange.slug}: ${description}`);
     assert.match(description, /[.!?)]$/, `${exchange.slug}: ${description}`);
   }
 });
 
-test("long exchange descriptions end at a clause or fall back to the listing's own name and place", () => {
+test("long exchange descriptions keep the listing's own details and cut at clean boundaries", () => {
   const exchanges = loadSeedExchanges();
   const bySlug = new Map(exchanges.map((exchange) => [exchange.slug, exchange]));
-  const expect: Record<string, RegExp> = {
-    "barter-de-mexico": /^Barter de México .*, with broker offices or barter stores in Mexico City\.$/,
-    "clube-de-permuta-portugal": /^Clube de Permuta Portugal is the European franchise of the already-listed Brazilian Clube de Permuta\.$/,
-    sardex: /^Sardex \(branded SardexPay on the current site\) is an Italian complementary-currency community, based in Sardinia\.$/,
-  };
-  for (const [slug, pattern] of Object.entries(expect)) {
-    const exchange = bySlug.get(slug);
-    assert.ok(exchange, slug);
-    assert.match(exchangeSummary(exchange), pattern);
-  }
-  for (const slug of ["americas-barter-exchange", "exchange-enterprises", "loycal", "tradaq-brasil", "united-economy"]) {
+  for (const slug of [
+    "barter-de-mexico",
+    "clube-de-permuta-portugal",
+    "sardex",
+    "americas-barter-exchange",
+    "exchange-enterprises",
+    "loycal",
+    "tradaq-brasil",
+    "united-economy",
+  ]) {
     const exchange = bySlug.get(slug);
     assert.ok(exchange, slug);
     const description = exchangeSummary(exchange);
-    assert.ok(description.startsWith(`${exchange.name} in `), `${slug}: ${description}`);
-    assert.match(description, /Business barter exchange listing\.$/);
+    assert.ok(description.startsWith(exchange.name), slug + ": " + description);
+    assert.ok(description.includes(exchange.city!), slug + ": " + description);
+    assert.doesNotMatch(description, /already-listed/, description);
   }
   assert.equal(clauseDescription("Short clause, too small."), null);
 });

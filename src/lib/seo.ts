@@ -14,7 +14,7 @@ export function pageAlternates(path: string) {
 const ABBREVIATION = /^(?:(?:[A-Za-z]\.)*[A-Za-z]|Mr|Mrs|Ms|Dr|St|No|Inc|Ltd|Co|Corp|Bros|vs|etc)$/;
 
 /** Splits at ". " followed by a capital, but not inside "S.r.l.", "U.S.", "Inc." and similar. */
-function sentencesOf(text: string): string[] {
+export function sentencesOf(text: string): string[] {
   const out: string[] = [];
   let start = 0;
   const end = /[.!?]["')\]]*\s+(?=[A-Z0-9"(])/g;
