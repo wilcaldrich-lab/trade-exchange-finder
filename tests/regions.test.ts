@@ -136,10 +136,10 @@ test("every exchange has a title and description that fit a search result", () =
   for (const exchange of exchanges) {
     const title = exchangeTitle(exchange);
     // A name that is already long is used as is. Anything we add must fit.
-    assert.ok(title === exchange.name || title.length + " | Trade Exchange Finder".length <= 66, `${exchange.slug}: ${title}`);
+    assert.ok(title.length <= 60, `${exchange.slug}: ${title}`);
     assert.ok(title.startsWith(exchange.name.slice(0, 20)) || exchange.name.length > 40, title);
     const description = exchangeSummary(exchange);
-    assert.ok(description.length <= META_DESCRIPTION_MAX, `${exchange.slug}: ${description.length}`);
+    assert.ok(description.length <= 160, `${exchange.slug}: ${description.length}`);
     assert.ok(description.length > 20, exchange.slug);
   }
 });

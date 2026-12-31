@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CountView } from "@/components/CountView";
 import { DirectoryPage } from "@/components/DirectoryPage";
 import { JsonLd } from "@/components/JsonLd";
@@ -6,16 +7,15 @@ import { getExchanges } from "@/lib/catalog";
 import { countryGroups } from "@/lib/directory";
 import { shareMetadata } from "@/lib/og";
 import { siteUrl } from "@/lib/site";
-import { fitDescription, pageAlternates } from "@/lib/seo";
+import { pageAlternates } from "@/lib/seo";
+import { HOME_TITLE, homeDescription } from "@/lib/home-seo";
 
-const homeTitle = "Trade Exchange Finder: compare business barter exchanges worldwide";
+const homeTitle = HOME_TITLE;
 
 export async function generateMetadata(): Promise<Metadata> {
   const exchanges = await getExchanges();
   const countries = countryGroups(exchanges).size;
-  const description = fitDescription(
-    `Compare ${exchanges.length} business barter and trade exchanges in ${countries} countries, including the US, UK, Canada, Australia, and Italy. See which fees are published.`,
-  );
+  const description = homeDescription(exchanges.length, countries);
   return {
     title: { absolute: homeTitle },
     description,
@@ -30,6 +30,7 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
   const origin = siteUrl();
   const exchanges = await getExchanges();
   const countries = countryGroups(exchanges).size;
+  const usCount = exchanges.filter((exchange) => exchange.country?.toUpperCase() === "US").length;
   return (
     <>
       <CountView />
@@ -71,6 +72,35 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
         hero
         newsletterSource="home"
       />
+      <section aria-labelledby="home-about" className="mx-auto w-full max-w-5xl px-4 pb-10">
+        <h2 id="home-about" className="font-display text-2xl leading-tight">
+          Finding a barter exchange or trade exchange
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+          Trade Exchange Finder is an independent worldwide directory for people looking for a business barter
+          exchange, trade exchange, or barter club.{" "}
+          {exchanges.length > 0
+            ? `It currently lists ${exchanges.length} ${exchanges.length === 1 ? "exchange" : "exchanges"} in ${countries} ${countries === 1 ? "country" : "countries"}${usCount > 0 ? `, including ${usCount} in the United States` : ""}. `
+            : ""}
+          Search by name or city, or browse by{" "}
+          <Link href="/countries" className="underline">
+            country
+          </Link>{" "}
+          to find exchanges near your business or abroad.
+        </p>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+          Open a listing to see where the exchange is based, what it does, and any contact details, membership
+          figures, or fees it has published. Unpublished information is marked as such, and listings name any available
+          sources so you can check the details yourself. For help comparing exchanges, read our{" "}
+          <Link href="/guide" className="underline">
+            guide to how business barter works
+          </Link>.{" "}
+          If your own exchange is missing, you can{" "}
+          <Link href="/submit" className="underline">
+            submit it for review
+          </Link>.
+        </p>
+      </section>
     </>
   );
 }

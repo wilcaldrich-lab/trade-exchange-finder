@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const image = `${path}/opengraph-image`;
   const title = exchangeTitle(exchange);
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: pageAlternates(path),
     openGraph: { type: "website", siteName: "Trade Exchange Finder", locale: OG_LOCALE, title, description, url: path, images: [image] },
